@@ -1,0 +1,22 @@
+---
+layout: null
+permalink: /search.json
+---
+[
+{%- assign first = true -%}
+{%- for lang in (0..1) -%}
+  {%- if lang == 0 -%}{%- assign L = "zh" -%}{%- assign b = "" -%}{%- else -%}{%- assign L = "en" -%}{%- assign b = "/en" -%}{%- endif -%}
+  {%- for p in site.data.projects -%}
+    {%- unless first %},{% endunless -%}{%- assign first = false %}
+  {"lang": {{ L | jsonify }}, "type": "Project", "url": {{ b | append: "/projects/#" | append: p.id | jsonify }}, "title": {{ p[L].title | jsonify }}, "body": {{ p[L].summary | append: " " | append: p[L].architecture | append: " " | append: p[L].result | strip | jsonify }}, "tags": {{ p.stack | join: " " | jsonify }}}
+  {%- endfor -%}
+  {%- for x in site.data.blog_topics -%}
+  ,
+  {"lang": {{ L | jsonify }}, "type": "Note", "url": {{ b | append: "/blog/" | jsonify }}, "title": {{ x[L].title | jsonify }}, "body": {{ x[L].outline | jsonify }}, "tags": {{ x.tag | jsonify }}}
+  {%- endfor -%}
+{%- endfor -%}
+{%- for post in site.posts -%}
+  ,
+  {"lang": {{ post.lang | default: "zh" | jsonify }}, "type": "Post", "url": {{ post.url | relative_url | jsonify }}, "title": {{ post.title | jsonify }}, "body": {{ post.content | strip_html | strip_newlines | truncate: 400 | jsonify }}, "tags": {{ post.tag | jsonify }}}
+{%- endfor %}
+]

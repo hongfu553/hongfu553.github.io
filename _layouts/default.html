@@ -1,0 +1,77 @@
+{%- include vars.html -%}
+{%- if L == "en" -%}{%- assign other = "zh" -%}{%- else -%}{%- assign other = "en" -%}{%- endif -%}
+{%- assign alt = site.pages | where: "ref", page.ref | where: "lang", other | first -%}
+{%- if alt -%}{%- assign alt_url = alt.url -%}{%- elsif other == "en" -%}{%- assign alt_url = "/en/" -%}{%- else -%}{%- assign alt_url = "/" -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ t.html_lang }}" data-lang="{{ L }}" data-gh="{{ site.github }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+  {% seo title=false %}
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ t.name }}</title>
+  <link rel="alternate" hreflang="{{ site.data.i18n[other].html_lang }}" href="{{ alt_url | absolute_url }}">
+  <link rel="alternate" hreflang="{{ t.html_lang }}" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/148576720?s=64">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#main">{{ t.skip }}</a>
+  {% include icons.html %}
+
+  <nav class="nav" aria-label="Primary">
+    <div class="frame nav-inner">
+      <a href="{{ base }}/" class="wordmark">
+        <img src="https://avatars.githubusercontent.com/u/148576720?s=64" alt="">
+        <span>{{ t.name }}</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        {%- assign navs = "projects,blog,about,uses,now,contact" | split: "," -%}
+        {%- for n in navs %}
+        <a href="{{ base }}/{{ n }}/"{% if page.ref == n %} aria-current="page"{% endif %}>{{ t.nav[n] }}</a>
+        {%- endfor %}
+      </div>
+      <div class="nav-tools">
+        <a class="tool-btn" href="{{ alt_url | relative_url }}" hreflang="{{ site.data.i18n[other].html_lang }}" lang="{{ site.data.i18n[other].html_lang }}">{{ t.switch_label }}</a>
+        <button class="tool-btn theme-toggle" id="theme-btn" type="button" aria-label="{{ t.theme_label }}">
+          <svg class="icon i-moon"><use href="#i-moon"/></svg>
+          <svg class="icon i-sun"><use href="#i-sun"/></svg>
+        </button>
+        <button class="tool-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="frame" id="main">
+    {{ content }}
+
+    <footer class="footer">
+      <span class="mono">&copy; {{ site.time | date: "%Y" }} {{ site.author.name_en }} · {{ t.footer_note }}</span>
+      <div class="links">
+        <a class="icon-link" href="https://github.com/{{ site.github }}" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+        <a class="icon-link" href="https://www.instagram.com/{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a>
+        <a class="icon-link" href="mailto:{{ site.email }}" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
+        <a class="icon-link" href="{{ '/feed.xml' | relative_url }}" aria-label="RSS"><svg class="icon"><use href="#i-rss"/></svg></a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

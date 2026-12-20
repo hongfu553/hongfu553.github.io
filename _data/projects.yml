@@ -1,0 +1,291 @@
+# 專案資料（中英共用）
+# category: web | network | ai | reverse | academic  (可多個)
+# featured: true 會出現在首頁精選
+# repo: GitHub 倉庫 owner/name，會顯示星數與最後推送時間
+# link_hold: true 代表連結先不公開（例如需先檢查相依套件安全性警示）
+
+- id: quizweb
+  featured: true
+  category: [web]
+  repo: hongfu553/NCUT-MIS-Exam-QuizWeb
+  stack: [Cloudflare Pages, Cloudflare KV, HTML / CSS / JS]
+  zh:
+    title: QuizWeb 輕量化線上刷題系統
+    summary: 部署於 Cloudflare Pages 的線上刷題系統，內建行銷學、企業管理與資訊網路題庫。
+    problem: 需要一個輕量、隨開即用的方式複習行銷學、企業管理與資訊網路等科目的題庫。
+    architecture: 靜態前端部署於 Cloudflare Pages，並規劃結合 Cloudflare KV 強化資料功能。
+    result: 支援深淺色切換、隨機出題、錯題複習與 Google AI 搜尋按鈕。
+  en:
+    title: QuizWeb, a lightweight quiz site
+    summary: A practice-quiz site on Cloudflare Pages with question banks for marketing, business management and computer networking.
+    problem: A lightweight, open-and-go way to review question banks for marketing, business management and computer networking.
+    architecture: Static front end on Cloudflare Pages, with Cloudflare KV planned for richer data features.
+    result: Dark and light themes, random questions, a review mode for missed questions and a Google AI search button.
+
+- id: highway-websystem
+  category: [web]
+  repo: hongfu553/highway-websystem
+  link_hold: true   # 公開連結前，請先到 GitHub 檢查此倉庫的相依套件安全性警示（Dependabot alerts）
+  stack: [Cloudflare, Vercel, Render, Railway, Zeabur]
+  zh:
+    title: highway-websystem
+    summary: 部署並維運於雲端託管平台的 Web 系統專案。
+    architecture: 具備 Cloudflare、Vercel、Render、Railway、Zeabur 等多平台部署經驗。
+    result: 於雲端託管平台持續部署與維運。
+  en:
+    title: highway-websystem
+    summary: A web system deployed and operated on cloud hosting platforms.
+    architecture: Deployed across several platforms, including Cloudflare, Vercel, Render, Railway and Zeabur.
+    result: Deployed and maintained on cloud hosting.
+
+- id: portfolio
+  category: [web]
+  repo: hongfu553/hongfu553.github.io
+  stack: [Jekyll, GitHub Pages, HTML / CSS / JS]
+  zh:
+    title: 個人作品集網站 tofulab.org
+    summary: 你正在看的這個網站，也是一個關於網站架構與設計規格演進的 Case Study。
+    architecture: 以 Jekyll 在 GitHub Pages 上建置的多頁中英雙語網站，資料與版型分離。
+    result: 支援深淺色主題切換、專案標籤篩選、站內搜尋、RSS 與 GitHub 倉庫資料展示。
+  en:
+    title: tofulab.org, this site
+    summary: The site you are reading, and a case study in how its structure and design spec evolved.
+    architecture: A multi-page, bilingual Jekyll site on GitHub Pages, with content kept apart from layout.
+    result: Dark and light themes, project filters, site search, RSS and live GitHub repository data.
+
+- id: ncut-auto-login
+  featured: true
+  category: [network]
+  repo: hongfu553/NCUT-Internet-Auto-Login
+  stack: [Windows, macOS, OpenWrt, WinSW]
+  zh:
+    title: NCUT-Internet-Auto-Login
+    summary: 支援 Windows、macOS 與 OpenWrt 路由器的校園網路自動登入開源專案。
+    problem: 校園網路需要登入才能連線，希望在電腦與路由器上自動完成。
+    architecture: 涵蓋 Windows、macOS 與 OpenWrt 路由器，並以 WinSW 封裝為 Windows 背景服務。
+    result: 開源專案，另提供 Windows 背景服務安裝檔。
+  en:
+    title: NCUT-Internet-Auto-Login
+    summary: An open-source campus network auto-login tool for Windows, macOS and OpenWrt routers.
+    problem: The campus network requires a login before you can connect; this does it automatically on computers and routers.
+    architecture: Runs on Windows, macOS and OpenWrt routers, and is packaged as a Windows background service with WinSW.
+    result: Open source, with a Windows service installer.
+
+- id: openwrt
+  featured: true
+  category: [network]
+  stack: [Breed, OpenWrt 25.12.6, BBR, Cloudflare Tunnel, Zero Trust, Synology NAS, Let's Encrypt]
+  zh:
+    title: OpenWrt 韌體改造與自架網路架構
+    summary: 在小米路由器 3G 刷入 Breed 與 OpenWrt，搭配 NAS 自架服務。
+    architecture: 小米路由器 3G 刷入 Breed 與 OpenWrt 25.12.6，實作 BBR 擁塞控制、Cloudflare Tunnel、Zero Trust、SFTP、DNS 快取與自動登入腳本；搭配 Synology NAS 自架服務與 Let's Encrypt TLS / SSL 憑證管理。
+    result: 一套自架的網路與服務架構。實際網域路由、內網位址與主機名稱不公開。
+  en:
+    title: OpenWrt firmware and a self-hosted network
+    summary: Breed and OpenWrt flashed onto a Xiaomi Router 3G, paired with self-hosted NAS services.
+    architecture: Breed and OpenWrt 25.12.6 on a Xiaomi Router 3G, with BBR congestion control, Cloudflare Tunnel, Zero Trust, SFTP, DNS caching and an auto-login script; self-hosted services on a Synology NAS with Let's Encrypt TLS / SSL certificates.
+    result: A self-hosted network and service stack. Real routes, internal addresses and host names are kept private.
+
+- id: hid-cougar
+  featured: true
+  category: [network, reverse]
+  stack: [C, Linux Kernel HID, DKMS, Ubuntu]
+  zh:
+    title: hid-cougar-revenger.c Linux 核心 HID 驅動
+    summary: 為 COUGAR REVENGER PRO 8K 無線滑鼠開發的 Linux Kernel HID 與 DKMS 模組。
+    problem: Ubuntu 無法原生讀取這款無線滑鼠的電量。
+    architecture: Linux Kernel HID 驅動，以 DKMS 模組形式安裝。
+    result: Ubuntu 電源設定可原生顯示滑鼠電量百分比。
+  en:
+    title: hid-cougar-revenger.c, a Linux HID driver
+    summary: A Linux kernel HID driver and DKMS module for the COUGAR REVENGER PRO 8K wireless mouse.
+    problem: Ubuntu could not read this wireless mouse's battery level natively.
+    architecture: A Linux kernel HID driver installed as a DKMS module.
+    result: Ubuntu's power settings now show the mouse's battery percentage natively.
+
+- id: line-linux
+  category: [reverse]
+  stack: [Rust, Linux]
+  zh:
+    title: Reverse-from-windows：Linux 原生 LINE 客戶端
+    summary: 以 Rust 開發的 Linux 原生 LINE 桌面客戶端移植專案。
+    architecture: 以 Windows 版 LINE 的逆向分析為基礎，使用 Rust 實作 Linux 原生桌面客戶端。
+    result: 移植專案進行中。
+  en:
+    title: Reverse-from-windows, a native LINE client for Linux
+    summary: A port of the LINE desktop client to native Linux, written in Rust.
+    architecture: Built on reverse-engineering analysis of LINE for Windows, implemented in Rust as a native Linux desktop client.
+    result: The port is in progress.
+
+- id: tronclass-rollcall
+  category: [network]
+  stack: [Python, CAS, OpenWrt, Cloudflare Workers, OCR]
+  zh:
+    title: auto-rollcall-thu-tronclass 移植與架構評估
+    summary: 針對勤益 TronClass 雷達點名的移植與部署評估。
+    architecture: 調校 config.conf 並排除 CAS 登入相容性問題；評估在 OpenWrt 路由器與 Cloudflare Workers 搭配 OCR 部署的可行性。
+    result: 完成移植調校與部署可行性評估。
+  en:
+    title: auto-rollcall-thu-tronclass, port and evaluation
+    summary: Porting and deployment evaluation for TronClass radar roll call at NCUT.
+    architecture: Tuned config.conf and resolved CAS login compatibility; evaluated running it on an OpenWrt router or on Cloudflare Workers with OCR.
+    result: Port tuned and deployment options evaluated.
+
+- id: esp32-android-auto
+  category: [network]
+  stack: [ESP32, Wi-Fi, BLE, Headunit Reloaded, Android Auto]
+  zh:
+    title: ESP32 與 Android Auto 改裝
+    summary: 以 ESP32 實驗 Wi-Fi / BLE 小工具，並把舊 Android 手機改造為 Android Auto 顯示單元。
+    architecture: ESP32 開發板實作獨立 Wi-Fi / BLE 小工具；以 Headunit Reloaded 將舊手機改為專用 Android Auto 顯示單元。
+    result: 舊手機成為專用的 Android Auto 顯示單元。
+  en:
+    title: ESP32 and Android Auto builds
+    summary: Stand-alone Wi-Fi / BLE gadgets on ESP32, and an old Android phone turned into an Android Auto display.
+    architecture: ESP32 boards for stand-alone Wi-Fi / BLE tools; Headunit Reloaded to run an old phone as a dedicated Android Auto display.
+    result: An old phone reused as a dedicated Android Auto display.
+
+- id: semanticvibe
+  category: [ai]
+  stack: [AI, Music, Video]
+  zh:
+    title: SemanticVibe
+    summary: 結合音樂與文字 / 影片生成的開源協作專案。
+  en:
+    title: SemanticVibe
+    summary: An open-source collaboration combining music with text and video generation.
+
+- id: ai-comic
+  featured: true
+  category: [ai]
+  stack: [ComfyUI, Wan 2.2 GGUF, Python, MMAudio, FFmpeg, Google Colab L4]
+  zh:
+    title: AI 賽博龐克動態漫畫《Zero & Assassin》
+    summary: 規劃每週更新、60 秒 14 鏡的動態漫畫專案，以及整條製作管線的演進紀錄。
+    problem: 在 RTX 3060 Ti 8GB 的本地環境下，穩定產出每週更新的 60 秒動態漫畫。
+    architecture: 從本地 ComfyUI（Wan 2.2 GGUF、RTX 3060 Ti 8GB）導入 Python 自動化編排器、state.json、TTS 4n+1 幀數換算、MMAudio 與 FFmpeg，再轉向 Google Colab L4 雲端管線與 10 分鐘混搭運鏡。
+    result: 一條從本地到雲端的完整動態漫畫製作管線。
+  en:
+    title: Zero & Assassin, an AI cyberpunk motion comic
+    summary: A planned weekly motion comic, 60 seconds and 14 shots per episode, and a record of how its pipeline evolved.
+    problem: Producing a weekly 60-second motion comic on a local RTX 3060 Ti with 8 GB of VRAM.
+    architecture: Started on local ComfyUI (Wan 2.2 GGUF, RTX 3060 Ti 8 GB), added a Python orchestrator, state.json, TTS 4n+1 frame conversion, MMAudio and FFmpeg, then moved to a Google Colab L4 cloud pipeline with 10-minute mixed camera work.
+    result: A complete motion comic pipeline, from local to cloud.
+
+- id: llm-vision
+  category: [ai]
+  stack: [Vision Language Model]
+  zh:
+    title: LLM Vision 估價單數位化系統
+    summary: 結合視覺語言模型處理估價單數位化的專案與整合簡報。
+    architecture: 以視覺語言模型處理估價單數位化。
+    result: 專案與整合簡報，曾整合 TAICA 相關簡報內容。
+  en:
+    title: LLM Vision quote digitization
+    summary: A project and presentation on digitizing price quotes with a vision language model.
+    architecture: A vision language model reads and digitizes price quotes.
+    result: The project and an integrated presentation, which included TAICA-related material.
+
+- id: lightnovelreader
+  category: [ai]
+  repo: hongfu553/LightNovelReader
+  stack: [Android, GitHub Actions CI]
+  zh:
+    title: LightNovelReader 資料來源外掛（.inrp）
+    summary: 為 LightNovelReader 開發 wenku8 原生 API 與 CDN 資料來源外掛。
+    architecture: 實作 wenku8 原生 API 與 CDN 資料來源，並以 GitHub Actions CI 自動建置 Android Debug APK。
+    result: 每次更新自動產出 Android Debug APK。
+  en:
+    title: LightNovelReader source plugins (.inrp)
+    summary: wenku8 native API and CDN source plugins for LightNovelReader.
+    architecture: Implements the wenku8 native API and a CDN source, with GitHub Actions CI building an Android debug APK.
+    result: Each update builds an Android debug APK automatically.
+
+- id: wordcraft
+  category: [web]
+  link: https://github.com/storytold/wordcraft
+  stack: [Open Source, Pull Request]
+  zh:
+    title: storytold/wordcraft 開源貢獻
+    summary: 提交 Pull Request，參與實作 drag-first crop（拖曳優先裁切）等功能改進。
+  en:
+    title: Contributions to storytold/wordcraft
+    summary: Pull requests that helped implement improvements such as drag-first crop.
+
+- id: cs-org
+  category: [academic]
+  stack: [GitHub Organization]
+  zh:
+    title: 111 學年度樟樹實中 CS GitHub Organization
+    summary: 擔任組織擁有者（Owner），推動早期資訊社群協作。
+  en:
+    title: 樟樹實中 CS GitHub organization (2022–23 school year)
+    summary: Organization owner on GitHub, getting an early student tech community to collaborate.
+
+- id: final-game
+  category: [academic]
+  repo: hongfu553/Final-Game-Project
+  stack: [Java]
+  zh:
+    title: Final-Game-Project（Java 遊戲合集）
+    summary: 包含 HighLowGame（終極密碼）、RPSGame（猜拳大戰）、RPGBattle（RPG 戰鬥）與 GameCenter（遊戲大廳）。
+  en:
+    title: Final-Game-Project, a Java game collection
+    summary: HighLowGame (guess the number), RPSGame (rock paper scissors), RPGBattle and a GameCenter lobby.
+
+- id: winforms-chatbot
+  category: [academic]
+  stack: [C#, .NET Framework, WinForms, SQLite]
+  zh:
+    title: C# WinForms AI 聊天桌面應用
+    summary: 以 .NET Framework 搭配 SQLite 實作的桌面端 AI Chatbot。
+  en:
+    title: C# WinForms AI chat app
+    summary: A desktop AI chatbot built with .NET Framework and SQLite.
+
+- id: ml-oop
+  category: [academic]
+  stack: [Python, Perceptron, OOP]
+  zh:
+    title: 機器學習與物件導向練習
+    summary: 單層感知器（Single-layer Perceptron）模型與 Python OOP 課程實作。
+  en:
+    title: Machine learning and OOP exercises
+    summary: A single-layer perceptron model and Python object-oriented programming coursework.
+
+# ---- 以下兩項來自舊版網站內容 ----
+
+- id: taipei-dashboard
+  featured: false
+  category: [web]
+  link: https://github.com/sitcon-hackathon2024-archive/team7_Taipei-City-Dashboard
+  stack: [Go, pgAdmin, TDX API]
+  zh:
+    title: Taipei-City-Dashboard（SITCON Hackathon 2024）
+    summary: 隊伍「菜就多練」的黑客松作品，優化台北城市儀表板。
+    problem: 台北城市儀表板需要公車誤點資訊。
+    architecture: 介接 TDX 運輸資料流通服務 API，計算公車誤點資訊並製作成 API 服務，進行資料庫串接處理（Go 後端、pgAdmin）。
+    result: 在有限時間內面對陌生的 Go 後端與 pgAdmin 資料庫，學會快速閱讀程式碼、調整策略，也與各路高手交流，收穫實戰經驗與社群人脈。
+  en:
+    title: Taipei-City-Dashboard (SITCON Hackathon 2024)
+    summary: Team 菜就多練's hackathon entry improving the Taipei City Dashboard.
+    problem: The Taipei City Dashboard needed bus delay information.
+    architecture: Pulled data from the TDX transport data API, calculated bus delays and served them as an API backed by a database (Go back end, pgAdmin).
+    result: Learned to read an unfamiliar Go back end and database quickly and change course under time pressure, and met experienced people across the community.
+
+- id: minecraft-bot
+  category: [network]
+  repo: hongfu553/Remote-start-Minecraft-server
+  stack: [Python, Discord Bot, VPS]
+  zh:
+    title: Remote-start-Minecraft-server
+    summary: 透過 Discord 頻道指令遠端啟動 / 關閉 VPS 上 Minecraft 伺服器的 Python 機器人。
+    problem: 為了和朋友在《Minecraft》連線，需要能隨時遠端開關放在雲端主機上的伺服器。
+    architecture: 以 Python 開發的 Discord 機器人，透過頻道指令控制 VPS 上的遊戲伺服器。
+    result: 朋友在 Discord 下指令就能啟動或關閉伺服器，也是我資訊旅程的起點。
+  en:
+    title: Remote-start-Minecraft-server
+    summary: A Python Discord bot that starts and stops a Minecraft server on a VPS from chat commands.
+    problem: Playing Minecraft with friends meant being able to start and stop a server on a cloud host at any time.
+    architecture: A Python Discord bot that controls the game server on a VPS through channel commands.
+    result: Friends can start or stop the server with a Discord command. This is where my path into computing began.

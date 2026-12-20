@@ -1,0 +1,38 @@
+{%- include vars.html -%}
+{%- if L == "en" -%}
+  {%- assign h = "Uses" -%}{%- assign sub = "The hardware, devices and everyday software I work with." -%}
+{%- else -%}
+  {%- assign h = "Uses" -%}{%- assign sub = "我日常使用的硬體、行動裝置與軟體工具鏈。" -%}
+{%- endif -%}
+
+<header class="page-head">
+  <div class="path">{{ base }}/uses</div>
+  <h1>{{ h }}</h1>
+  <p>{{ sub }}</p>
+</header>
+
+{%- for g in site.data.uses %}
+<section class="section" id="{{ g.id }}">
+  {% capture ix %}{{ forloop.index | prepend: "0" }}{% endcapture %}
+  {% assign gt = g[L] %}{% include label.html idx=ix title=gt %}
+  <div class="section-body">
+    <ul class="kv">
+      {%- for it in g.items %}
+      <li class="reveal"><span class="k">{{ it.k }}</span><span class="v">{{ it.v }}{% if it.note %}<span class="note">{{ it.note[L] }}</span>{% endif %}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endfor %}
+
+{%- assign sk = site.data.skills | where: "en", "Tools and collaboration" | first -%}
+{%- if sk %}
+<section class="section">
+  {%- if L == "en" %}{% assign st = "Dev tools" %}{% else %}{% assign st = "開發工具" %}{% endif %}
+  {% include label.html idx="04" title=st %}
+  <div class="section-body">
+    {%- if L == "en" and sk.items_en %}{% assign its = sk.items_en %}{% else %}{% assign its = sk.items %}{% endif %}
+    <div class="tags" style="padding:24px var(--gutter)">{% for i in its %}<span class="tag tag-strong">{{ i }}</span>{% endfor %}</div>
+  </div>
+</section>
+{%- endif %}
