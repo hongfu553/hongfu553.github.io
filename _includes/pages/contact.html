@@ -1,10 +1,10 @@
 {%- include vars.html -%}
 {%- if L == "en" -%}
   {%- assign h = "Contact" -%}{%- assign sub = "Email is the best way to reach me. Code lives on GitHub." -%}
-  {%- assign k_mail = "Email" -%}{%- assign k_gh = "GitHub" -%}{%- assign k_gh2 = "GitHub (alt)" -%}{%- assign k_ig = "Instagram" -%}{%- assign k_rss = "RSS" -%}
+  {%- assign k_mail = "Email" -%}{%- assign k_gh = "GitHub" -%}{%- assign k_ig = "Instagram" -%}
 {%- else -%}
   {%- assign h = "聯絡" -%}{%- assign sub = "最快的方式是寄信給我；程式碼都在 GitHub。" -%}
-  {%- assign k_mail = "Email" -%}{%- assign k_gh = "GitHub" -%}{%- assign k_gh2 = "GitHub（副帳號）" -%}{%- assign k_ig = "Instagram" -%}{%- assign k_rss = "RSS" -%}
+  {%- assign k_mail = "Email" -%}{%- assign k_gh = "GitHub" -%}{%- assign k_ig = "Instagram" -%}
 {%- endif -%}
 
 <header class="page-head">
@@ -19,7 +19,5 @@
 <ul class="contact-list">
   <li><a href="mailto:{{ site.email }}"><svg class="icon"><use href="#i-mail"/></svg><span class="k">{{ k_mail }}</span><span class="v">{{ site.email }}</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
   <li><a href="https://github.com/{{ site.github }}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg><span class="k">{{ k_gh }}</span><span class="v">@{{ site.github }}</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
-  <li><a href="https://github.com/{{ site.github_alt }}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg><span class="k">{{ k_gh2 }}</span><span class="v">@{{ site.github_alt }}</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
   <li><a href="https://www.instagram.com/{{ site.instagram }}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-instagram"/></svg><span class="k">{{ k_ig }}</span><span class="v">@{{ site.instagram }}</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
-  <li><a href="{{ '/feed.xml' | relative_url }}"><svg class="icon"><use href="#i-rss"/></svg><span class="k">{{ k_rss }}</span><span class="v">/feed.xml</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
 </ul>
