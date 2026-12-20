@@ -28,6 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/terminal.css' | relative_url }}">
 </head>
 <body>
   <a class="skip" href="#main">{{ t.skip }}</a>
@@ -36,13 +37,13 @@
   <nav class="nav" aria-label="Primary">
     <div class="frame nav-inner">
       <a href="{{ base }}/" class="wordmark">
-        <img src="https://avatars.githubusercontent.com/u/148576720?s=64" alt="">
-        <span>{{ t.name }}</span>
+        <span class="ps1">tofu@tofulab</span><span class="sep">:~$</span><span class="cursor" aria-hidden="true"></span>
+        <span class="sr-only">{{ t.name }}</span>
       </a>
       <div class="nav-links" id="nav-links">
         {%- assign navs = "projects,blog,about,uses,now,contact" | split: "," -%}
         {%- for n in navs %}
-        <a href="{{ base }}/{{ n }}/"{% if page.ref == n %} aria-current="page"{% endif %}>{{ t.nav[n] }}</a>
+        <a href="{{ base }}/{{ n }}/"{% if page.ref == n %} aria-current="page"{% endif %} title="{{ t.nav[n] }}" aria-label="{{ t.nav[n] }}"><span class="nav-cmd">{{ site.data.commands[n] }}</span><span class="nav-label">{{ t.nav[n] }}</span></a>
         {%- endfor %}
       </div>
       <div class="nav-tools">
@@ -62,7 +63,7 @@
     {{ content }}
 
     <footer class="footer">
-      <span class="mono">&copy; {{ site.time | date: "%Y" }} {{ site.author.name_en }} · {{ t.footer_note }}</span>
+      <span class="mono"><span class="ps1">$</span> echo "&copy; {{ site.time | date: "%Y" }} {{ site.author.name_en }}" · {{ t.footer_note }}</span>
       <div class="links">
         <a class="icon-link" href="https://github.com/{{ site.github }}" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
         <a class="icon-link" href="https://www.instagram.com/{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a>

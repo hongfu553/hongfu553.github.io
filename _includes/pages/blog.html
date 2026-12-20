@@ -17,7 +17,7 @@
 {%- assign posts = site.posts | where: "lang", L -%}
 
 <header class="page-head">
-  <div class="path">{{ base }}/blog</div>
+  {% include prompt.html %}
   <h1>{{ h }}</h1>
   <p>{{ sub }}</p>
   <div class="actions">

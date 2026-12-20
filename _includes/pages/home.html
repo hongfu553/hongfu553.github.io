@@ -15,6 +15,7 @@
 
 <header class="hero">
   <div class="page-head">
+    {% include prompt.html cmd="whoami" %}
     <span class="eyebrow"><span class="dot"></span>{{ P.role }}</span>
     <h1>{{ t.name }}<span class="latin">{{ t.name_alt }}</span></h1>
     <p>{{ P.tagline }} {{ P.lede }}</p>

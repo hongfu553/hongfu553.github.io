@@ -9,7 +9,7 @@
 {%- assign cats = "web,network,ai,reverse,academic" | split: "," -%}
 
 <header class="page-head">
-  <div class="path">{{ base }}/projects</div>
+  {% include prompt.html %}
   <h1>{{ h }}</h1>
   <p>{{ sub }}</p>
 </header>

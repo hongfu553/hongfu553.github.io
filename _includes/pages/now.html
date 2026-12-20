@@ -9,7 +9,7 @@
 {%- endif -%}
 
 <header class="page-head">
-  <div class="path">{{ base }}/now</div>
+  {% include prompt.html %}
   <h1>Now</h1>
   <p>{{ N.intro }}</p>
   <p class="mono muted" style="font-size:12px">{{ t.updated }} {{ site.data.now.updated }}</p>
