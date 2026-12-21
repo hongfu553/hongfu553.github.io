@@ -1,0 +1,33 @@
+# tofulab.org — Jekyll site built natively by GitHub Pages (no Actions needed)
+title: tofulab
+url: "https://www.tofulab.org"
+baseurl: ""
+description: "張紘輔 (hongfu553 / tofu) 的工程作品集、技術筆記與 /uses 清單。"
+author:
+  name: 張紘輔
+  name_en: Chang Hong-Fu
+
+# 聯絡信箱只在這裡設定一次，全站引用。
+email: me@tofulab.org
+github: hongfu553
+github_alt: apple050620312
+instagram: tofu._.1017
+
+markdown: kramdown
+permalink: /blog/:title/
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+feed:
+  path: feed.xml
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, lang: zh, ref: post }

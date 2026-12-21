@@ -1,0 +1,86 @@
+{%- include vars.html -%}
+{%- if L == "en" -%}
+  {%- assign s_featured = "Selected work" -%}{%- assign s_featured_sub = "Problem, architecture, result" -%}
+  {%- assign s_about = "About" -%}{%- assign s_about_sub = "Who I am, briefly" -%}
+  {%- assign s_gh = "GitHub" -%}{%- assign s_gh_sub = "Latest pushes and contributions" -%}
+  {%- assign s_notes = "Notes" -%}{%- assign s_notes_sub = "Bugs, reverse engineering, AI workflows" -%}
+  {%- assign btn_projects = "See projects" -%}{%- assign btn_contact = "Get in touch" -%}
+{%- else -%}
+  {%- assign s_featured = "精選作品" -%}{%- assign s_featured_sub = "痛點、技術架構與成果" -%}
+  {%- assign s_about = "關於" -%}{%- assign s_about_sub = "簡短介紹" -%}
+  {%- assign s_gh = "GitHub" -%}{%- assign s_gh_sub = "最新推送與 Contributions" -%}
+  {%- assign s_notes = "技術筆記" -%}{%- assign s_notes_sub = "踩坑、逆向研究與 AI 工作流" -%}
+  {%- assign btn_projects = "看全部專案" -%}{%- assign btn_contact = "聯絡我" -%}
+{%- endif -%}
+
+<header class="hero">
+  <div class="page-head">
+    {% include prompt.html cmd="whoami" %}
+    <span class="eyebrow"><span class="dot"></span>{{ P.role }}</span>
+    <h1>{{ t.name }}<span class="latin">{{ t.name_alt }}</span></h1>
+    <p>{{ P.tagline }} {{ P.lede }}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ base }}/projects/">{{ btn_projects }}<svg class="icon"><use href="#i-right"/></svg></a>
+      <a class="btn" href="{{ base }}/contact/"><svg class="icon"><use href="#i-mail"/></svg>{{ btn_contact }}</a>
+    </div>
+  </div>
+  <aside class="side">
+    <div class="portrait">
+      <img src="https://avatars.githubusercontent.com/u/148576720" alt="{{ t.name }}">
+      <div>
+        <div class="who">{{ t.name }}</div>
+        <div class="mono muted" style="font-size:13px">@{{ site.github }} · tofu</div>
+      </div>
+    </div>
+    <ul class="kv">
+      {%- for f in P.facts %}
+      <li><span class="k">{{ f.k }}</span><span class="v">{{ f.v }}</span></li>
+      {%- endfor %}
+    </ul>
+  </aside>
+</header>
+
+<section class="section">
+  {% capture more %}{{ base }}/projects/{% endcapture %}
+  {% include label.html idx="01" title=s_featured sub=s_featured_sub more=more %}
+  <div class="section-body bento">
+    {%- assign featured = site.data.projects | where: "featured", true -%}
+    {%- for p in featured -%}
+      {%- if forloop.first -%}{%- assign sz = "feature" -%}{%- else -%}{%- assign sz = "half" -%}{%- endif -%}
+      {% include project-tile.html p=p size=sz %}
+    {%- endfor -%}
+  </div>
+</section>
+
+<section class="section">
+  {% capture more %}{{ base }}/about/{% endcapture %}
+  {% include label.html idx="02" title=s_about sub=s_about_sub more=more %}
+  <div class="section-body">
+    <div class="prose reveal">
+      <p>{{ P.about[0] }}</p>
+      <p>{{ P.about[1] }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  {% capture more %}https://github.com/{{ site.github }}{% endcapture %}
+  {% include label.html idx="03" title=s_gh sub=s_gh_sub more=more %}
+  <div class="section-body">
+    <div class="heatmap"><img src="https://ghchart.rshah.org/404040/{{ site.github }}" alt="{{ t.contributions }}" loading="lazy"></div>
+    <p class="gh-status" id="gh-status" data-error="{{ t.gh_error }}">{{ t.gh_loading }}</p>
+    <ul class="gh-feed" id="gh-feed"></ul>
+  </div>
+</section>
+
+<section class="section">
+  {% capture more %}{{ base }}/blog/{% endcapture %}
+  {% include label.html idx="04" title=s_notes sub=s_notes_sub more=more %}
+  <div class="section-body">
+    <ul class="topics">
+      {%- for b in site.data.blog_topics limit: 3 %}
+      <li class="reveal"><span class="tag-col">{{ b.tag }}</span><div><h3>{{ b[L].title }}</h3><p>{{ b[L].outline }}</p></div><span class="tag">{{ t.planned }}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

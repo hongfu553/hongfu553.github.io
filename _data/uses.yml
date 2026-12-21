@@ -1,0 +1,44 @@
+# /uses 硬體與數位環境。v 是裝置名稱（中英共用），note 是補充說明。
+- id: desktop
+  zh: 主力雙系統桌機
+  en: Main dual-boot desktop
+  items:
+    - { k: CPU, v: AMD Ryzen 7 5800X }
+    - { k: GPU, v: "NVIDIA RTX 3060 Ti (8GB)" }
+    - { k: RAM, v: 32GB }
+    - { k: Wi-Fi, v: Intel Wi-Fi 6 AX200 }
+    - { k: Audio, v: Creative Pebble V3 }
+    - { k: Camera, v: AVerMedia PW310P }
+    - { k: Mouse, v: COUGAR REVENGER PRO 8K }
+    - k: OS
+      v: "Windows + Ubuntu 26.04"
+      note: { zh: "GNOME / Wayland / Blur my Shell", en: "GNOME / Wayland / Blur my Shell" }
+
+- id: mobile
+  zh: 行動與穿戴裝置
+  en: Mobile and wearables
+  items:
+    - { k: Laptop, v: MacBook Air M4 }
+    - k: Tablet
+      v: iPad
+      note: { zh: "透過 Xcode 側載 OpenParsec 等應用", en: "OpenParsec and other apps sideloaded with Xcode" }
+    - { k: Phone, v: Google Pixel 10 }
+    - k: Earbuds
+      v: Sony WF-1000XM5
+      note: { zh: "搭配 Wi-Fi 觸發的自動勿擾規則", en: "Do Not Disturb rules triggered by Wi-Fi" }
+    - k: Band
+      v: 小米手環 9 Pro
+      note: { zh: "陸版，搭配開源 Gadgetbridge", en: "China edition, paired with open-source Gadgetbridge" }
+
+- id: software
+  zh: 日常軟體與網路服務
+  en: Everyday software and services
+  items:
+    - k: Chat
+      v: Discord
+      note: { zh: "客製化 Vencord", en: "customized with Vencord" }
+    - { k: Filter, v: AdGuard Desktop }
+    - { k: VPN, v: Surfshark }
+    - { k: DNS, v: 1.1.1.1 }
+    - { k: Reading, v: LightNovelReader }
+    - { k: Music, v: Spotify }

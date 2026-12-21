@@ -1,0 +1,14 @@
+{%- comment -%} 首頁精選用的方塊。參數：p（專案）、size（feature | half | third） {%- endcomment -%}
+{%- assign pd = include.p[L] -%}
+{%- assign cls = "tile tile-" | append: include.size -%}
+<a class="{{ cls }} reveal" href="{{ base }}/projects/#{{ include.p.category[0] }}">
+  <div class="tile-kicker">
+    {%- for c in include.p.category -%}<span>{{ site.data.categories[c] }}</span>{%- endfor -%}
+  </div>
+  <h3>{{ pd.title }}</h3>
+  <p>{{ pd.summary }}</p>
+  <div class="tile-foot">
+    {%- for s in include.p.stack limit: 4 %}<span class="tag">{{ s }}</span>{% endfor -%}
+    {%- if include.p.repo and include.p.link_hold != true %}<span class="gh-meta" data-repo="{{ include.p.repo }}"></span>{% endif -%}
+  </div>
+</a>

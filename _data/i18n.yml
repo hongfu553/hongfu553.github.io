@@ -1,0 +1,75 @@
+zh:
+  html_lang: zh-TW
+  name: 張紘輔
+  name_alt: Chang Hong-Fu
+  nav:
+    home: 首頁
+    projects: 專案
+    blog: 筆記
+    about: 關於
+    uses: Uses
+    now: Now
+    contact: 聯絡
+  switch_label: English
+  theme_label: 切換深色 / 淺色模式
+  skip: 跳到主要內容
+  footer_note: 以 Jekyll 建置於 GitHub Pages
+  rss: RSS
+  view_all: 查看全部
+  source: 原始碼
+  link_pending: 連結待確認
+  in_progress: 進行中
+  planned: 撰寫中
+  problem: 痛點
+  architecture: 技術架構
+  result: 成果 / 連結
+  filter_all: All
+  search_placeholder: 搜尋專案與筆記
+  search_empty: 沒有符合的結果
+  updated: 最後更新
+  gh_activity: GitHub 最新動態
+  gh_loading: 正在讀取 GitHub 資料
+  gh_error: 目前無法讀取 GitHub 資料
+  gh_pushed: 推送到
+  stars: 星數
+  contributions: Contributions
+  verify: 驗證
+  verify_pending: 驗證連結待補
+
+en:
+  html_lang: en
+  name: Chang Hong-Fu
+  name_alt: 張紘輔
+  nav:
+    home: Home
+    projects: Projects
+    blog: Notes
+    about: About
+    uses: Uses
+    now: Now
+    contact: Contact
+  switch_label: 中文
+  theme_label: Toggle dark / light mode
+  skip: Skip to content
+  footer_note: Built with Jekyll on GitHub Pages
+  rss: RSS
+  view_all: View all
+  source: Source
+  link_pending: Link pending
+  in_progress: In progress
+  planned: Drafting
+  problem: Problem
+  architecture: Architecture
+  result: Result / links
+  filter_all: All
+  search_placeholder: Search projects and notes
+  search_empty: No matches
+  updated: Last updated
+  gh_activity: Latest on GitHub
+  gh_loading: Loading GitHub data
+  gh_error: GitHub data is unavailable right now
+  gh_pushed: Pushed to
+  stars: Stars
+  contributions: Contributions
+  verify: Verify
+  verify_pending: Verification link coming

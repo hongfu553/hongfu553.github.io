@@ -1,0 +1,53 @@
+{%- include vars.html -%}
+{%- assign N = site.data.now[L] -%}
+{%- if L == "en" -%}
+  {%- assign s1 = "Working on" -%}{%- assign s2 = "Learning" -%}{%- assign s3 = "Recently" -%}{%- assign s4 = "Off the clock" -%}
+  {%- assign rd = "Reading" -%}{%- assign gm = "Playing" -%}
+{%- else -%}
+  {%- assign s1 = "進行中" -%}{%- assign s2 = "學習重點" -%}{%- assign s3 = "近期" -%}{%- assign s4 = "工作之外" -%}
+  {%- assign rd = "閱讀" -%}{%- assign gm = "遊戲" -%}
+{%- endif -%}
+
+<header class="page-head">
+  {% include prompt.html %}
+  <h1>Now</h1>
+  <p>{{ N.intro }}</p>
+  <p class="mono muted" style="font-size:12px">{{ t.updated }} {{ site.data.now.updated }}</p>
+</header>
+
+<section class="section">
+  {% include label.html idx="01" title=s1 %}
+  <div class="section-body">
+    <ul class="rows">
+      {%- for w in N.working_on %}
+      <li class="reveal"><span class="when">{{ t.in_progress }}</span><div><h3>{{ w.title }}</h3><p>{{ w.body }}</p></div></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  {% include label.html idx="02" title=s2 %}
+  <div class="section-body">
+    <div class="tags" style="padding:24px var(--gutter)">{% for x in N.learning %}<span class="tag tag-strong">{{ x }}</span>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section">
+  {% include label.html idx="03" title=s3 %}
+  <div class="section-body">
+    <ul class="rows">
+      {%- for r in N.recent %}<li class="reveal"><span class="when">—</span><div><p style="margin:0">{{ r }}</p></div></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  {% include label.html idx="04" title=s4 %}
+  <div class="section-body">
+    <ul class="kv">
+      <li><span class="k">{{ rd }}</span><span class="v">{{ N.reading }}</span></li>
+      <li><span class="k">{{ gm }}</span><span class="v"><span class="tags">{% for g in N.games %}<span class="tag">{{ g }}</span>{% endfor %}</span></span></li>
+    </ul>
+  </div>
+</section>

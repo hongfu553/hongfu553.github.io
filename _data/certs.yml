@@ -1,0 +1,33 @@
+# 證照徽章牆。credly: 填入 Credly 驗證網址後會顯示「驗證」按鈕。
+- issuer: Certiport / Pearson VUE
+  date: 2026-06
+  credly: ""
+  zh: { name: IT Specialist in Networking, kind: 國際認證 · Credly 數位徽章 }
+  en: { name: IT Specialist in Networking, kind: International · Credly badge }
+
+- issuer: Certiport / Pearson VUE
+  date: 2026-01
+  credly: ""
+  zh: { name: IT Specialist in Java, kind: 國際認證 · Credly 數位徽章 }
+  en: { name: IT Specialist in Java, kind: International · Credly badge }
+
+- issuer: PCP
+  zh: { name: 嵌入式系統認證, kind: 國際認證 }
+  en: { name: Embedded Systems Certification, kind: International }
+
+- levels: [乙級]
+  zh: { name: 電腦硬體裝修, kind: 技術士證照 }
+  en: { name: Computer Hardware Repair, kind: National skills certificate, levels_en: [Level B] }
+
+- levels: [丙級]
+  zh: { name: 工業電子, kind: 技術士證照 }
+  en: { name: Industrial Electronics, kind: National skills certificate, levels_en: [Level C] }
+
+- levels: [丙級]
+  zh: { name: 電腦軟體應用, kind: 技術士證照 }
+  en: { name: Computer Software Application, kind: National skills certificate, levels_en: [Level C] }
+
+- issuer: PVQC
+  levels: [ICT, EE, AI 專業級]
+  zh: { name: PVQC 專業英文認證, kind: 專業英文 }
+  en: { name: PVQC Professional English, kind: Professional English, levels_en: [ICT, EE, AI Professional] }

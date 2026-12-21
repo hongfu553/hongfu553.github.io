@@ -1,0 +1,56 @@
+# /blog 規劃中的技術筆記主題（文章撰寫中）。寫好的文章放在 _posts/，會自動出現在列表與 RSS。
+- tag: Linux
+  zh:
+    title: Linux 桌面與 Wayland 排錯指南
+    outline: Steam 中文輸入法、Snap 沙盒限制與偏好原生 .deb 套件的原因、Fcitx5 / IBus 在 Wayland 與 XWayland 的設定。
+  en:
+    title: Troubleshooting the Linux desktop on Wayland
+    outline: Chinese input in Steam, Snap sandbox limits and why native .deb packages are preferred, and Fcitx5 / IBus on Wayland and XWayland.
+
+- tag: AI Agents
+  zh:
+    title: AI Coding Agent 與 MCP 實戰評估
+    outline: agent-desktop 在 Linux 的無障礙與視窗擷取設定；OpenCode、Oh My Pi、Hermes Agent 的 SOUL.md、USER.md、SKILL.md 全域設定；MCP Server 的實際缺點。
+  en:
+    title: AI coding agents and MCP in practice
+    outline: Accessibility and window capture for agent-desktop on Linux; global SOUL.md, USER.md and SKILL.md setups for OpenCode, Oh My Pi and Hermes Agent; real-world drawbacks of MCP servers.
+
+- tag: AI & Media
+  zh:
+    title: 低顯存本地 AI 影音管線踩坑記
+    outline: RTX 3060 Ti 8GB 跑 ComfyUI 720p 與升頻導致 32GB RAM 崩潰的原因，以及轉向 Colab L4 與分軌音訊取代聯合音視訊模型的成本 / 畫質取捨。
+  en:
+    title: Low-VRAM local AI video pipelines, lessons learned
+    outline: Why 720p ComfyUI runs and upscaling on an RTX 3060 Ti 8GB crashed 32 GB of RAM, and the cost and quality trade-offs of moving to Colab L4 with separate audio tracks instead of joint audio-video models.
+
+- tag: Network
+  zh:
+    title: 自架網路與校園自動化
+    outline: OpenWrt 刷機、BBR 調校、Cloudflare Tunnel 與 Zero Trust 搭配校園網路自動登入。
+  en:
+    title: Self-hosted networking and campus automation
+    outline: Flashing OpenWrt, tuning BBR, and pairing Cloudflare Tunnel and Zero Trust with campus network auto-login.
+
+- tag: Reverse Eng.
+  zh:
+    title: 逆向工程與 Linux 驅動開發筆記
+    outline: 使用 Ghidra、mitmproxy 與 REA MCP 分析桌面程式與無線滑鼠 HID 協定。
+  en:
+    title: Notes on reverse engineering and Linux drivers
+    outline: Using Ghidra, mitmproxy and REA MCP to analyze desktop apps and a wireless mouse's HID protocol.
+
+- tag: Fundamentals
+  zh:
+    title: 網路與硬體基礎筆記
+    outline: OSI 模型、IEEE 802.3 標準、IPv4 / IPv6 子網切割與半導體效能分析。
+  en:
+    title: Networking and hardware fundamentals
+    outline: The OSI model, IEEE 802.3, IPv4 / IPv6 subnetting and semiconductor performance analysis.
+
+- tag: Humanities
+  zh:
+    title: 人文與通識跨界紀錄
+    outline: 《生成式 AI 的人文導論》Lab Session 5：Hermes Agent 與 NVIDIA NIM。
+  en:
+    title: Notes from humanities courses
+    outline: "Introduction to Generative AI in the Humanities, Lab Session 5: Hermes Agent and NVIDIA NIM."

@@ -1,0 +1,37 @@
+# 技能分類清單（不使用百分比進度條）
+- zh: 程式語言與應用框架
+  en: Languages and frameworks
+  items: [Python, "C# (.NET Framework / WinForms)", Java, Rust, "HTML / CSS / JS", NodeJS Express]
+
+- zh: 作業系統與虛擬化
+  en: Operating systems and virtualization
+  items: ["Ubuntu 26.04 (GNOME / Wayland / XWayland)", Windows, macOS, OpenWrt, Parallels Desktop, VMware Fusion, GRUB 雙系統, DKMS]
+
+- zh: 網路、資安與監控
+  en: Networking, security and monitoring
+  items: [OSI 模型, IEEE 802.3, Ethernet, "IPv4 / IPv6 子網切割", 路由, ARP, "TCP / UDP", HTTP, BBR, "Cloudflare Tunnel / Zero Trust / Access / DNS", AdGuard DNS, "Let's Encrypt", SFTP, "Netdata (OpenTelemetry, 分散式追蹤)"]
+  items_en: [OSI model, IEEE 802.3, Ethernet, "IPv4 / IPv6 subnetting", Routing, ARP, "TCP / UDP", HTTP, BBR, "Cloudflare Tunnel / Zero Trust / Access / DNS", AdGuard DNS, "Let's Encrypt", SFTP, "Netdata (OpenTelemetry, distributed tracing)"]
+
+- zh: 雲端平台與 DevOps
+  en: Cloud and DevOps
+  items: ["Cloudflare (Pages / Workers / KV)", Vercel, Render, Railway, Zeabur, GitHub Pages, GitHub Actions CI, WinSW, "LaaS / PaaS 部署"]
+  items_en: ["Cloudflare (Pages / Workers / KV)", Vercel, Render, Railway, Zeabur, GitHub Pages, GitHub Actions CI, WinSW, "LaaS / PaaS deployment"]
+
+- zh: 逆向工程與硬體
+  en: Reverse engineering and hardware
+  items: [Ghidra, mitmproxy, REA MCP, Memory Dump, HID 協定分析, 電腦組裝, 嵌入式實作, Android 刷機]
+  items_en: [Ghidra, mitmproxy, REA MCP, Memory dumps, HID protocol analysis, PC building, Embedded builds, Android ROM flashing]
+
+- zh: AI 與代理開發工具鏈
+  en: AI and agent tooling
+  items: ["ComfyUI (SDXL 1.0, Naive Art XL, FLUX.1, ControlNet, Wan 2.2 GGUF)", Google Colab, Ollama, LM Studio, "Claude Pro / Claude Code (Canva MCP)", OpenCode, Oh My Pi, Hermes Agent, Anaconda Kilo Desktop]
+
+- zh: 開發環境與協作
+  en: Tools and collaboration
+  items: [Visual Studio, VS Code, "Xcode (iOS .ipa 側載)", Notion, HackMD, GitHub]
+  items_en: [Visual Studio, VS Code, "Xcode (iOS .ipa sideloading)", Notion, HackMD, GitHub]
+
+- zh: 資料庫與商管跨域
+  en: Databases and business
+  items: [SQLite, 微積分, 統計, 會計, 企業管理, 行銷學, 生產作業與管理]
+  items_en: [SQLite, Calculus, Statistics, Accounting, Business management, Marketing, Operations management]

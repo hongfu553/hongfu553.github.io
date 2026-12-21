@@ -1,0 +1,105 @@
+# 競賽、社群、領導與進修經歷（新到舊）。when 為顯示用字串。
+- when: "2027"
+  kind: community
+  zh:
+    title: "SITCON 2027 BoF"
+    body: "參與 SITCON 2027 的 BoF 交流。"
+  en:
+    title: "SITCON 2027 BoF"
+    body: "Taking part in a Birds of a Feather session at SITCON 2027."
+
+- when: "2026.06 – 07"
+  kind: study
+  zh:
+    title: "菲律賓宿霧 TARGET Language Academy"
+    body: "4 週英語進修課程。"
+  en:
+    title: "TARGET Language Academy, Cebu"
+    body: "A four-week English course in the Philippines."
+
+- when: "2026"
+  kind: community
+  zh:
+    title: "g0v Summit 2026"
+    body: "參與 g0v 零時政府年度大會。"
+  en:
+    title: "g0v Summit 2026"
+    body: "Attended g0v's civic tech summit."
+
+- when: "2025.05"
+  kind: study
+  zh:
+    title: "國立臺灣大學 AI Contact Team「AI Agent 共學實驗室」"
+    body: "跨校 AI Agent 共學研習。"
+  en:
+    title: "NTU AI Contact Team, AI Agent Co-learning Lab"
+    body: "A cross-campus AI agent study program at National Taiwan University."
+
+- when: "2025"
+  kind: community
+  zh:
+    title: "SITCON 2025 學生計算機年會"
+    body: "持續參與資訊社群盛會，學習前端特效、物聯網通訊等技術。"
+  en:
+    title: "SITCON 2025"
+    body: "Back at Taiwan's student computing conference, learning about front-end effects and IoT communication."
+
+- when: "2024"
+  kind: competition
+  zh:
+    title: "SITCON Hackathon 2024 · 隊伍「菜就多練」"
+    body: "優化台北城市儀表板，處理 TDX 運輸資料 API，計算公車誤點資訊並製作成 API 服務。熬夜到凌晨四點，也學會在陌生的 Go 後端與資料庫中快速找到方向。"
+    link: "https://github.com/sitcon-hackathon2024-archive/team7_Taipei-City-Dashboard"
+  en:
+    title: "SITCON Hackathon 2024 · Team 菜就多練"
+    body: "Improved the Taipei City Dashboard by processing the TDX transport API and serving bus delay data as an API. We worked until 4 a.m. and learned to find our way around an unfamiliar Go back end and database fast."
+    link: "https://github.com/sitcon-hackathon2024-archive/team7_Taipei-City-Dashboard"
+
+- when: "2022 – 2024"
+  kind: competition
+  tags: ["2023 全國賽冠軍", "2022 北區賽亞軍", "2024 北區賽季軍"]
+  tags_en: ["2023 National champion", "2022 Northern runner-up", "2024 Northern 3rd place"]
+  zh:
+    title: "Powertech 青少年科技創作競賽"
+    body: "透過動手製作科技模型，把所學知識轉化為具體作品，並與隊友合作解決問題。"
+  en:
+    title: "Powertech Youth Technology Creation Competition"
+    body: "Building technology models by hand, turning what we learned into working pieces and solving problems as a team."
+
+- when: "—"
+  kind: community
+  zh:
+    title: "g0v 零時政府與開源社群"
+    body: "第 62 次 g0v 黑客松、台南 g0v 青年黑客松，以及 Hack Club 相關計畫。"
+  en:
+    title: "g0v and open-source communities"
+    body: "The 62nd g0v hackathon, the Tainan g0v youth hackathon and Hack Club programs."
+
+- when: "第六屆"
+  when_en: "6th term"
+  kind: leadership
+  zh:
+    title: "學生會會長 · 畢聯會總籌"
+    body: "從零開始策劃「新生領航營」與「社團成果發表會」，帶領團隊處理大規模人員管理與溝通協調，培養領導力與應變能力。"
+  en:
+    title: "Student council president · Graduation committee lead"
+    body: "Planned the freshman orientation camp and the club showcase from scratch, leading a team through large-scale coordination."
+
+- when: "111 年"
+  when_en: "2022"
+  kind: personal
+  zh:
+    title: "單車環島挑戰"
+    body: "國中畢業後參與為期 12 天、全長 1,200 公里的單車環島，學會配速、團隊互相支援，以及在極限狀態下堅持下去。"
+  en:
+    title: "Round-Taiwan bike ride"
+    body: "After junior high, a 12-day, 1,200 km ride around Taiwan that taught me pacing, team support and how to keep going at the limit."
+
+- when: "—"
+  kind: personal
+  zh:
+    title: "跨域挑戰：畢業展演模特兒"
+    body: "協助流行服飾科擔任走秀模特兒。沒有相關經驗，靠反覆練習台步與適應服裝，最終在舞台上自信展現，也更理解不同專業背後的付出。"
+  en:
+    title: "Runway model for a fashion showcase"
+    body: "Walked in the fashion department's graduation show with no prior experience. Practice got me there, and it gave me real respect for work outside my field."

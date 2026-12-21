@@ -1,0 +1,61 @@
+# 個人介紹（中英）。舊版網站的自我介紹與新規格合併。
+handles: [hongfu553, tofu]
+github_accounts: [hongfu553, apple050620312]
+
+zh:
+  role: 資訊管理系學生 · 工程作品集與技術筆記
+  tagline: 從遊戲出發，走向資訊的世界。
+  lede: 我專注在系統底層與網路架構、全端與自動化工具開發、開源貢獻，以及本地與雲端的 AI 影音工作流。
+  focus:
+    - 系統底層與網路架構
+    - 全端 / 自動化工具開發
+    - 開源貢獻
+    - 本地及雲端 AI 影音工作流
+  facts:
+    - k: 學校
+      v: 國立勤益科技大學 資訊管理系
+    - k: 背景
+      v: 橫跨資訊工程實作與商管課程基礎
+    - k: 活動圈
+      v: 台中、台北；開源與公民科技社群
+    - k: 代號
+      v: hongfu553 · tofu
+  about:
+    - 你好！我是張紘輔，也常用 hongfu553 或 tofu 這兩個代號。我是一名熱衷於開源技術與系統架構的軟體開發者，喜歡在鍵盤上敲出解決方案，享受把點子變成實際應用的成就感。
+    - 我的資訊旅程始於國小。當時為了與朋友在《Minecraft》中連線，我從零開始摸索 VPN 串接、網路架構，甚至自己寫了 Python Discord 機器人來遠端控制伺服器的啟動。這個解決問題的過程點燃了我對資訊技術的熱情，也讓我立志成為身邊朋友與社群的「資訊小幫手」。
+    - 現在我在國立勤益科技大學資訊管理系就讀，課程橫跨資訊工程實作與商管基礎。我主要活動於台中與台北，活躍於開源與公民科技社群，例如 SITCON 與 g0v。
+    - 程式碼之外，我熱愛動漫與日本文化。未來的目標是成為優秀的軟體工程師、站上 SITCON 的講者舞台，並前往日本擔任交換學生，把語言能力與資訊專業結合起來。
+  goals:
+    - 成為優秀的軟體工程師
+    - 站上 SITCON 講者舞台
+    - 前往日本擔任交換學生
+    - 考取 Google AI 證照、深入研究資安 CTF
+
+en:
+  role: Information management student · Engineering portfolio and notes
+  tagline: Started with games, ended up in computing.
+  lede: I work on low-level systems and network architecture, full-stack and automation tools, open-source contributions, and local and cloud AI video workflows.
+  focus:
+    - Low-level systems and network architecture
+    - Full-stack and automation tools
+    - Open-source contributions
+    - Local and cloud AI video workflows
+  facts:
+    - k: School
+      v: National Chin-Yi University of Technology, Information Management
+    - k: Background
+      v: Engineering practice and business fundamentals
+    - k: Based in
+      v: Taichung and Taipei; open-source and civic tech communities
+    - k: Handles
+      v: hongfu553 · tofu
+  about:
+    - Hi, I'm Chang Hong-Fu, also known as hongfu553 or tofu. I'm a software developer who cares about open source and system architecture. I like working out solutions at the keyboard and turning ideas into things people actually use.
+    - It started in elementary school. To play Minecraft with friends, I taught myself VPN tunneling and network basics, and eventually wrote a Python Discord bot to start our server remotely. Solving that problem got me hooked on computing, and I've wanted to be the person friends and communities turn to for tech help ever since.
+    - Today I study Information Management at National Chin-Yi University of Technology, where my coursework spans engineering practice and business fundamentals. I'm mostly in Taichung and Taipei, and active in open-source and civic tech communities such as SITCON and g0v.
+    - Outside of code I love anime and Japanese culture. My goals are to become a strong software engineer, speak at SITCON, and study in Japan as an exchange student, bringing language and engineering together.
+  goals:
+    - Become a strong software engineer
+    - Speak at SITCON
+    - Study in Japan as an exchange student
+    - Earn a Google AI certification and dig into security CTFs
