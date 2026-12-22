@@ -5,12 +5,11 @@ github_accounts: [hongfu553, apple050620312]
 zh:
   role: 資訊管理系學生 · 工程作品集與技術筆記
   tagline: 從遊戲出發，走向資訊的世界。
-  lede: 我專注在系統底層與網路架構、全端與自動化工具開發、開源貢獻，以及本地與雲端的 AI 影音工作流。
+  lede: 我專注在系統底層與網路架構、全端與自動化工具開發，以及開源貢獻。
   focus:
     - 系統底層與網路架構
     - 全端 / 自動化工具開發
     - 開源貢獻
-    - 本地及雲端 AI 影音工作流
   facts:
     - k: 學校
       v: 國立勤益科技大學 資訊管理系
@@ -34,12 +33,11 @@ zh:
 en:
   role: Information management student · Engineering portfolio and notes
   tagline: Started with games, ended up in computing.
-  lede: I work on low-level systems and network architecture, full-stack and automation tools, open-source contributions, and local and cloud AI video workflows.
+  lede: I work on low-level systems and network architecture, full-stack and automation tools, and open-source contributions.
   focus:
     - Low-level systems and network architecture
     - Full-stack and automation tools
     - Open-source contributions
-    - Local and cloud AI video workflows
   facts:
     - k: School
       v: National Chin-Yi University of Technology, Information Management
