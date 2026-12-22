@@ -1,58 +1,42 @@
 {%- include vars.html -%}
 {%- if L == "en" -%}
-  {%- assign h = "Notes and DevLog" -%}
-  {%- assign sub = "Bugs I ran into, reverse engineering research and AI workflows." -%}
-  {%- assign s_posts = "Posts" -%}{%- assign s_topics = "In the works" -%}
-  {%- assign s_topics_sub = "Topics I'm writing up" -%}
-  {%- assign no_posts = "No posts published yet. The topics below are being written." -%}
-  {%- assign rss_sub = "Subscribe with RSS" -%}
+  {%- assign h = "Notes" -%}{%- assign sub = "Bugs I ran into, reverse engineering research and AI workflows." -%}
+  {%- assign s_posts = "Posts" -%}{%- assign s_topics = "In the works" -%}{%- assign no_posts = "Nothing published yet. The topics below are being written." -%}{%- assign rss_sub = "Subscribe with RSS" -%}
 {%- else -%}
-  {%- assign h = "技術筆記 / DevLog" -%}
-  {%- assign sub = "記錄踩坑、逆向研究與 AI 工作流。" -%}
-  {%- assign s_posts = "文章" -%}{%- assign s_topics = "撰寫中" -%}
-  {%- assign s_topics_sub = "正在整理的主題" -%}
-  {%- assign no_posts = "還沒有發布的文章，下面的主題正在撰寫中。" -%}
-  {%- assign rss_sub = "用 RSS 訂閱" -%}
+  {%- assign h = "技術筆記" -%}{%- assign sub = "記錄踩坑、逆向研究與 AI 工作流。" -%}
+  {%- assign s_posts = "文章" -%}{%- assign s_topics = "撰寫中" -%}{%- assign no_posts = "還沒有發布的文章，下面的主題正在撰寫中。" -%}{%- assign rss_sub = "用 RSS 訂閱" -%}
 {%- endif -%}
 {%- assign posts = site.posts | where: "lang", L -%}
 
-<header class="page-head">
-  {% include prompt.html %}
-  <h1>{{ h }}</h1>
-  <p>{{ sub }}</p>
-  <div class="actions">
-    <a class="btn" href="{{ '/feed.xml' | relative_url }}"><svg class="icon"><use href="#i-rss"/></svg>{{ rss_sub }}</a>
-  </div>
-</header>
+<header class="page-head"><div class="wrap">
+  <h1>{{ h }}</h1><p>{{ sub }}</p>
+  <label class="search">
+    <svg class="icon"><use href="#i-search"/></svg>
+    <input id="search-input" type="search" placeholder="{{ t.search_placeholder }}" autocomplete="off" data-index="{{ '/search.json' | relative_url }}" aria-label="{{ t.search_placeholder }}">
+  </label>
+</div></header>
+<div class="wrap"><ul class="results" id="search-results" data-empty="{{ t.search_empty }}" aria-live="polite"></ul></div>
 
-<label class="search">
-  <svg class="icon"><use href="#i-search"/></svg>
-  <input id="search-input" type="search" placeholder="{{ t.search_placeholder }}" autocomplete="off" data-index="{{ '/search.json' | relative_url }}" aria-label="{{ t.search_placeholder }}">
-</label>
-<ul class="results" id="search-results" data-empty="{{ t.search_empty }}" aria-live="polite"></ul>
-
-<section class="section" style="border-top:1px solid var(--border)">
-  {% include label.html title=s_posts %}
-  <div class="section-body">
+<section class="wrap section split">
+  <h2>{{ s_posts }}</h2>
+  <div>
     {%- if posts.size > 0 %}
-    <ul class="posts">
+    <ul class="plain-list">
       {%- for post in posts %}
-      <li><a href="{{ post.url | relative_url }}"><span class="date">{{ post.date | date: "%Y-%m-%d" }}</span><div><h3>{{ post.title }}</h3>{% if post.description %}<p>{{ post.description }}</p>{% endif %}</div><span class="tag">{{ post.tag }}</span></a></li>
+      <li><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>{% if post.description %}<p>{{ post.description }}</p>{% endif %}<p class="muted">{{ post.date | date: "%Y-%m-%d" }} {{ post.tag }}</p></li>
       {%- endfor %}
     </ul>
     {%- else %}
-    <p class="empty-state">{{ no_posts }}</p>
+    <p>{{ no_posts }}</p>
     {%- endif %}
+    <a class="link" href="{{ '/feed.xml' | relative_url }}">{{ rss_sub }}</a>
   </div>
 </section>
-
-<section class="section">
-  {% include label.html title=s_topics sub=s_topics_sub %}
-  <div class="section-body">
-    <ul class="topics">
-      {%- for b in site.data.blog_topics %}
-      <li class="reveal"><span class="tag-col">{{ b.tag }}</span><div><h3>{{ b[L].title }}</h3><p>{{ b[L].outline }}</p></div><span class="tag">{{ t.planned }}</span></li>
-      {%- endfor %}
-    </ul>
-  </div>
+<section class="wrap section split">
+  <h2>{{ s_topics }}</h2>
+  <ul class="plain-list">
+    {%- for b in site.data.blog_topics %}
+    <li><h3>{{ b[L].title }}</h3><p>{{ b[L].outline }}</p></li>
+    {%- endfor %}
+  </ul>
 </section>

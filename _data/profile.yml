@@ -19,7 +19,7 @@ zh:
     - k: 活動圈
       v: 台中、台北；開源與公民科技社群
     - k: 代號
-      v: hongfu553 · tofu
+      v: hongfu553、tofu
   about:
     - 你好！我是張紘輔，也常用 hongfu553 或 tofu 這兩個代號。我是一名熱衷於開源技術與系統架構的軟體開發者，喜歡在鍵盤上敲出解決方案，享受把點子變成實際應用的成就感。
     - 我的資訊旅程始於國小。當時為了與朋友在《Minecraft》中連線，我從零開始摸索 VPN 串接、網路架構，甚至自己寫了 Python Discord 機器人來遠端控制伺服器的啟動。這個解決問題的過程點燃了我對資訊技術的熱情，也讓我立志成為身邊朋友與社群的「資訊小幫手」。
@@ -48,7 +48,7 @@ en:
     - k: Based in
       v: Taichung and Taipei; open-source and civic tech communities
     - k: Handles
-      v: hongfu553 · tofu
+      v: hongfu553, tofu
   about:
     - Hi, I'm Chang Hong-Fu, also known as hongfu553 or tofu. I'm a software developer who cares about open source and system architecture. I like working out solutions at the keyboard and turning ideas into things people actually use.
     - It started in elementary school. To play Minecraft with friends, I taught myself VPN tunneling and network basics, and eventually wrote a Python Discord bot to start our server remotely. Solving that problem got me hooked on computing, and I've wanted to be the person friends and communities turn to for tech help ever since.

@@ -1,0 +1,5 @@
+{%- comment -%} 單塊豆腐。參數：mark（烙印字，可省略） {%- endcomment -%}
+<svg class="cube" viewBox="-56 -34 112 118" aria-hidden="true" focusable="false">
+  <path class="f-left" d="M-50 0 0 29V77L-50 48Z"/><path class="f-right" d="M50 0 0 29V77L50 48Z"/><path class="f-top" d="M0-29 50 0 0 29-50 0Z"/>
+  {%- if include.mark %}<text class="mark" transform="matrix(.866 .5 -.866 .5 0 0)" dy=".36em">{{ include.mark }}</text>{% endif %}
+</svg>

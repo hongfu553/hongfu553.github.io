@@ -1,102 +1,75 @@
 {%- include vars.html -%}
 {%- if L == "en" -%}
-  {%- assign h = "About" -%}
-  {%- assign sub = "Background, certifications, and the competitions, communities and roles along the way." -%}
-  {%- assign s1 = "Background" -%}{%- assign s2 = "Goals" -%}{%- assign s3 = "Certifications" -%}{%- assign s3s = "Badge wall with verification links" -%}
-  {%- assign s4 = "Timeline" -%}{%- assign s4s = "Competitions, community, leadership" -%}{%- assign s5 = "Skills" -%}{%- assign s5s = "Grouped by area" -%}
+  {%- assign h = "About" -%}{%- assign s2 = "Where I'm headed" -%}{%- assign s3 = "Certifications" -%}{%- assign s4 = "Along the way" -%}{%- assign s5 = "What I work with" -%}
 {%- else -%}
-  {%- assign h = "關於我" -%}
-  {%- assign sub = "學歷背景、證照，以及一路上的競賽、社群與領導經歷。" -%}
-  {%- assign s1 = "背景" -%}{%- assign s2 = "目標" -%}{%- assign s3 = "證照與認證" -%}{%- assign s3s = "徽章牆，附驗證連結" -%}
-  {%- assign s4 = "經歷時間軸" -%}{%- assign s4s = "競賽、社群與領導" -%}{%- assign s5 = "技術棧" -%}{%- assign s5s = "分類清單" -%}
+  {%- assign h = "關於我" -%}{%- assign s2 = "目標" -%}{%- assign s3 = "證照與認證" -%}{%- assign s4 = "一路上的經歷" -%}{%- assign s5 = "技術棧" -%}
 {%- endif -%}
 
-<header class="page-head">
-  {% include prompt.html %}
-  <h1>{{ h }}</h1>
-  <p>{{ sub }}</p>
-</header>
+<header class="page-head"><div class="wrap"><h1>{{ h }}</h1><p>{{ P.tagline }}</p></div></header>
 
-<section class="section">
-  {% include label.html idx="01" title=s1 %}
-  <div class="section-body">
-    <ul class="kv" style="border-bottom:1px solid var(--border)">
+<section class="wrap section bio">
+  <div class="prose">
+    {%- for para in P.about %}
+    <p>{{ para }}</p>
+    {%- endfor %}
+  </div>
+  <aside>
+    <img src="https://avatars.githubusercontent.com/u/148576720?s=400" alt="{{ t.name }}" width="160" height="160">
+    <dl class="facts">
       {%- for f in P.facts %}
-      <li><span class="k">{{ f.k }}</span><span class="v">{{ f.v }}</span></li>
+      <div><dt>{{ f.k }}</dt><dd>{{ f.v }}</dd></div>
       {%- endfor %}
-    </ul>
-    <div class="prose reveal">
-      {%- for para in P.about %}
-      <p>{{ para }}</p>
-      {%- endfor %}
-    </div>
+    </dl>
+  </aside>
+</section>
+
+<section class="story">
+  <div class="wrap">
+    <h2>{{ s2 }}</h2>
+    <ul class="goals">{% for g in P.goals %}<li>{{ g }}</li>{% endfor %}</ul>
   </div>
 </section>
 
-<section class="section">
-  {% include label.html idx="02" title=s2 %}
-  <div class="section-body">
-    <ul class="rows">
-      {%- for g in P.goals %}
-      <li><span class="when">{{ forloop.index | prepend: "0" }}</span><div><h3>{{ g }}</h3></div></li>
-      {%- endfor %}
-    </ul>
-  </div>
+<section class="wrap section" id="timeline">
+  <h2>{{ s4 }}</h2>
+  <ul class="timeline">
+    {%- for e in site.data.timeline %}
+    {%- if L == "en" and e.when_en %}{% assign w = e.when_en %}{% else %}{% assign w = e.when %}{% endif %}
+    {%- if L == "en" and e.tags_en %}{% assign tg = e.tags_en %}{% else %}{% assign tg = e.tags %}{% endif %}
+    <li>
+      <span class="when">{% if w != "—" %}{{ w }}{% endif %}</span>
+      <div>
+        <h3>{{ e[L].title }}</h3>
+        {%- if tg %}<p class="awards">{{ tg | join: t.list_sep }}</p>{% endif %}
+        <p>{{ e[L].body }}</p>
+        {%- if e[L].link %}<a class="link" href="{{ e[L].link }}" target="_blank" rel="noopener">{{ t.source }}</a>{% endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
 </section>
 
-<section class="section" id="certs">
-  {% include label.html idx="03" title=s3 sub=s3s %}
-  <div class="section-body certs-wrap">
-    <ul class="certs">
-      {%- for c in site.data.certs %}
-      <li class="cert reveal">
-        <div class="issuer"><span>{{ c.issuer | default: "—" }}</span>{% if c.date %}<span>{{ c.date | replace: "-", "." }}</span>{% endif %}</div>
-        <h3>{{ c[L].name }}</h3>
-        <div class="kind">{{ c[L].kind }}</div>
-        <div class="foot">
-          {%- if L == "en" and c.en.levels_en %}{% assign lv = c.en.levels_en %}{% else %}{% assign lv = c.levels %}{% endif %}
-          {%- for l in lv %}<span class="tag tag-strong">{{ l }}</span>{% endfor %}
-          {%- if c.credly and c.credly != "" %}
-          <a class="u-link" href="{{ c.credly }}" target="_blank" rel="noopener">{{ t.verify }}<svg class="icon"><use href="#i-arrow"/></svg></a>
-          {%- elsif c.date %}
-          <span class="tag">{{ t.verify_pending }}</span>
-          {%- endif %}
-        </div>
-      </li>
-      {%- endfor %}
-    </ul>
-  </div>
+<section class="wrap section" id="certs">
+  <h2>{{ s3 }}</h2>
+  <ul class="certs">
+    {%- for c in site.data.certs %}
+    {%- if L == "en" and c.en.levels_en %}{% assign lv = c.en.levels_en %}{% else %}{% assign lv = c.levels %}{% endif %}
+    <li>
+      <h3>{{ c[L].name }}</h3>
+      <p>{{ c[L].kind }}{% if lv %}{% if L == "en" %} ({{ lv | join: ", " }}){% else %}（{{ lv | join: "、" }}）{% endif %}{% endif %}</p>
+      <p class="muted">{{ c.issuer }}{% if c.date %} <span class="nowrap">{{ c.date | replace: "-", "." }}</span>{% endif %}</p>
+      {%- if c.credly and c.credly != "" %}<a class="link" href="{{ c.credly }}" target="_blank" rel="noopener">{{ t.verify }}</a>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
 </section>
 
-<section class="section" id="timeline">
-  {% include label.html idx="04" title=s4 sub=s4s %}
-  <div class="section-body">
-    <ul class="rows">
-      {%- for e in site.data.timeline %}
-      {%- if L == "en" and e.when_en %}{% assign w = e.when_en %}{% else %}{% assign w = e.when %}{% endif %}
-      {%- if L == "en" and e.tags_en %}{% assign tg = e.tags_en %}{% else %}{% assign tg = e.tags %}{% endif %}
-      <li class="reveal">
-        <span class="when">{{ w }}</span>
-        <div>
-          <h3>{{ e[L].title }}</h3>
-          <p>{{ e[L].body }}</p>
-          {%- if tg %}<div class="tags">{% for x in tg %}<span class="tag">{{ x }}</span>{% endfor %}</div>{% endif %}
-          {%- if e[L].link %}<a class="u-link" href="{{ e[L].link }}" target="_blank" rel="noopener">{{ t.source }}<svg class="icon"><use href="#i-arrow"/></svg></a>{% endif %}
-        </div>
-      </li>
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
-
-<section class="section" id="skills">
-  {% include label.html idx="05" title=s5 sub=s5s %}
-  <div class="section-body">
-    <ul class="skill-groups">
-      {%- for g in site.data.skills %}
-      {%- if L == "en" and g.items_en %}{% assign its = g.items_en %}{% else %}{% assign its = g.items %}{% endif %}
-      <li class="reveal"><h3>{{ g[L] }}</h3><div class="tags">{% for i in its %}<span class="tag tag-strong">{{ i }}</span>{% endfor %}</div></li>
-      {%- endfor %}
-    </ul>
-  </div>
+<section class="wrap section" id="skills">
+  <h2>{{ s5 }}</h2>
+  <dl class="spec">
+    {%- for g in site.data.skills %}
+    {%- if L == "en" and g.items_en %}{% assign its = g.items_en %}{% else %}{% assign its = g.items %}{% endif %}
+    <div><dt>{{ g[L] }}</dt><dd>{{ its | join: t.list_sep }}</dd></div>
+    {%- endfor %}
+  </dl>
 </section>

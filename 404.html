@@ -5,13 +5,14 @@ ref: notfound
 permalink: /404.html
 title: "404"
 ---
-<header class="page-head">
-  {% include vars.html %}{% include prompt.html %}
-  <div class="path">bash: cd: ???: No such file or directory</div>
-  <h1>找不到這個頁面</h1>
-  <p>Page not found. 連結可能已經移動或不存在。</p>
-  <div class="actions">
-    <a class="btn btn-primary" href="/">回首頁</a>
-    <a class="btn" href="/en/">English home</a>
+<header class="page-head page-head-tall"><div class="wrap lost">
+  {% include cube.html mark="無" %}
+  <div>
+    <h1>這塊豆腐不在這裡</h1>
+    <p>這個網址沒有頁面，連結可能已經移動。<br><span lang="en">There is no page at this address. The link may have moved.</span></p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">回首頁</a>
+      <a class="btn" href="/en/" lang="en">English home</a>
+    </div>
   </div>
-</header>
+</div></header>

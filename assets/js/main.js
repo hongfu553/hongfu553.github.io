@@ -1,8 +1,7 @@
-/* tofulab.org — 主題切換、選單、專案篩選、GitHub 資料、站內搜尋 */
+/* tofulab.org — 主題切換、選單、豆腐板、專案篩選、GitHub 資料、站內搜尋 */
 (function () {
   var root = document.documentElement;
   var lang = root.getAttribute('data-lang') || 'zh';
-  root.classList.add('js');
 
   /* ---------- 深淺色 ---------- */
   var themeBtn = document.getElementById('theme-btn');
@@ -24,17 +23,45 @@
     });
   }
 
-  /* ---------- 淡入 ---------- */
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  /* ---------- 首頁豆腐板：指到、聚焦或點一下，顯示那塊的專案 ---------- */
+  var slab = document.querySelector('.slab');
+  if (slab) {
+    var blocks = slab.querySelectorAll('.block');
+    var capTitle = slab.querySelector('.slab-caption strong');
+    var capText = slab.querySelector('.slab-caption p');
+    var current = null, touch = false;
+    var pick = function (b) {
+      if (current) current.classList.remove('is-up');
+      current = b;
+      if (b) b.classList.add('is-up');
+      capTitle.hidden = !b;
+      capTitle.textContent = b ? b.getAttribute('data-title') : '';
+      capText.textContent = b ? b.getAttribute('data-summary') : slab.getAttribute('data-hint');
+    };
+    slab.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch'; });
+    blocks.forEach(function (b) {
+      var armed = false;
+      b.addEventListener('pointerdown', function () { armed = current === b; });
+      b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') pick(b); });
+      b.addEventListener('focus', function () { if (!touch) pick(b); });
+      b.addEventListener('click', function (e) {
+        /* 觸控沒有 hover：第一下看內容，第二下才開啟 */
+        if (touch && !armed) { e.preventDefault(); pick(b); }
+        touch = false;
       });
-    }, { rootMargin: '0px 0px -6% 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
+    });
+    var lifts = slab.querySelectorAll('[data-lift]');
+    lifts.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var on = btn.getAttribute('aria-pressed') !== 'true';
+        lifts.forEach(function (o) { o.setAttribute('aria-pressed', on && o === btn ? 'true' : 'false'); });
+        pick(null);
+        blocks.forEach(function (b) {
+          b.classList.toggle('is-lifted', on && b.getAttribute('data-cat').split(' ').indexOf(btn.getAttribute('data-lift')) !== -1);
+        });
+        slab.classList.toggle('has-lift', on);
+      });
+    });
   }
 
   /* ---------- 專案篩選（網址 #web 之類可直接開啟某分類） ---------- */
@@ -61,7 +88,18 @@
         history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat);
       });
     });
-    applyFilter((location.hash || '#all').slice(1));
+    /* #web 篩選分類，#quizweb 直接展開該專案 */
+    var openHash = function () {
+      var id = decodeURIComponent(location.hash.slice(1));
+      applyFilter(id || 'all');
+      var target = id && document.getElementById(id);
+      if (!target || !target.hasAttribute('data-cats')) return;
+      var d = target.querySelector('details');
+      if (d) d.open = true;
+      target.scrollIntoView();
+    };
+    openHash();
+    window.addEventListener('hashchange', openHash);
   }
 
   /* ---------- 日期格式 ---------- */
@@ -75,11 +113,12 @@
   function text(el, s) { el.textContent = s; return el; }
   function make(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
 
-  /* ---------- GitHub：倉庫星數與最後推送 ---------- */
+  /* ---------- GitHub：倉庫星數、最後推送、最近推送清單 ---------- */
   var user = root.getAttribute('data-gh') || 'hongfu553';
   var metaEls = document.querySelectorAll('[data-repo]');
-  var starLabel = lang === 'en' ? 'stars' : '星';
-  if (metaEls.length && window.fetch) {
+  var feed = document.getElementById('gh-feed');
+  var status = document.getElementById('gh-status');
+  if ((metaEls.length || feed) && window.fetch) {
     fetch('https://api.github.com/users/' + user + '/repos?per_page=100&sort=pushed')
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (repos) {
@@ -89,43 +128,22 @@
           var r = map[el.getAttribute('data-repo').toLowerCase()];
           if (!r) return;
           el.textContent = '';
-          el.appendChild(text(make('span'), '\u2605 ' + r.stargazers_count + ' ' + starLabel));
+          if (r.stargazers_count) el.appendChild(text(make('span'), '\u2605 ' + r.stargazers_count));
           el.appendChild(text(make('span'), fmtDate(r.pushed_at)));
         });
-      })
-      .catch(function () {});
-  }
-
-  /* ---------- GitHub：最新推送 ---------- */
-  var feed = document.getElementById('gh-feed');
-  if (feed && window.fetch) {
-    var status = document.getElementById('gh-status');
-    fetch('https://api.github.com/users/' + user + '/events/public?per_page=30')
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (events) {
-        var rows = [];
-        events.forEach(function (ev) {
-          if (ev.type !== 'PushEvent' || !ev.payload || !ev.payload.commits) return;
-          var c = ev.payload.commits[ev.payload.commits.length - 1];
-          if (!c) return;
-          rows.push({ when: ev.created_at, repo: ev.repo.name, msg: (c.message || '').split('\n')[0] });
-        });
-        rows = rows.slice(0, 5);
-        if (!rows.length) throw new Error('empty');
-        rows.forEach(function (row) {
+        if (!feed) return;
+        var recent = repos.filter(function (r) { return !r.fork; }).slice(0, 5);
+        if (!recent.length) throw new Error('empty');
+        recent.forEach(function (r) {
           var li = make('li');
-          li.appendChild(text(make('span', 'when'), fmtDate(row.when)));
-          var body = make('div');
-          var a = make('a', 'repo');
-          a.href = 'https://github.com/' + row.repo;
-          a.target = '_blank'; a.rel = 'noopener';
-          a.textContent = row.repo;
-          body.appendChild(a);
-          body.appendChild(text(make('div', 'msg'), row.msg));
-          li.appendChild(body);
+          var a = text(make('a'), r.name);
+          a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
+          li.appendChild(a);
+          li.appendChild(text(make('span', 'desc'), r.description || r.language || ''));
+          li.appendChild(text(make('span', 'when'), fmtDate(r.pushed_at)));
           feed.appendChild(li);
         });
-        if (status) status.remove();
+        status.remove();
       })
       .catch(function () { if (status) status.textContent = status.getAttribute('data-error'); });
   }

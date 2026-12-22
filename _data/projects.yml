@@ -1,10 +1,12 @@
 # 專案資料（中英共用）
 # category: web | network | ai | reverse | academic  (可多個)
+# mark: 烙在豆腐塊上的一個字（首頁豆腐板與專案列表共用）
 # featured: true 會出現在首頁精選
 # repo: GitHub 倉庫 owner/name，會顯示星數與最後推送時間
 # link_hold: true 代表連結先不公開（例如需先檢查相依套件安全性警示）
 
 - id: quizweb
+  mark: 題
   featured: true
   category: [web]
   repo: hongfu553/NCUT-MIS-Exam-QuizWeb
@@ -23,6 +25,7 @@
     result: Dark and light themes, random questions, a review mode for missed questions and a Google AI search button.
 
 - id: highway-websystem
+  mark: 路
   category: [web]
   repo: hongfu553/highway-websystem
   link_hold: true   # 公開連結前，請先到 GitHub 檢查此倉庫的相依套件安全性警示（Dependabot alerts）
@@ -39,6 +42,7 @@
     result: Deployed and maintained on cloud hosting.
 
 - id: portfolio
+  mark: 站
   category: [web]
   repo: hongfu553/hongfu553.github.io
   stack: [Jekyll, GitHub Pages, HTML / CSS / JS]
@@ -54,6 +58,7 @@
     result: Dark and light themes, project filters, site search, RSS and live GitHub repository data.
 
 - id: ncut-auto-login
+  mark: 登
   featured: true
   category: [network]
   repo: hongfu553/NCUT-Internet-Auto-Login
@@ -72,6 +77,7 @@
     result: Open source, with a Windows service installer.
 
 - id: openwrt
+  mark: 網
   featured: true
   category: [network]
   stack: [Breed, OpenWrt 25.12.6, BBR, Cloudflare Tunnel, Zero Trust, Synology NAS, Let's Encrypt]
@@ -87,6 +93,7 @@
     result: A self-hosted network and service stack. Real routes, internal addresses and host names are kept private.
 
 - id: hid-cougar
+  mark: 鼠
   featured: true
   category: [network, reverse]
   stack: [C, Linux Kernel HID, DKMS, Ubuntu]
@@ -104,6 +111,7 @@
     result: Ubuntu's power settings now show the mouse's battery percentage natively.
 
 - id: line-linux
+  mark: 訊
   category: [reverse]
   stack: [Rust, Linux]
   zh:
@@ -118,6 +126,7 @@
     result: The port is in progress.
 
 - id: tronclass-rollcall
+  mark: 到
   category: [network]
   stack: [Python, CAS, OpenWrt, Cloudflare Workers, OCR]
   zh:
@@ -132,6 +141,7 @@
     result: Port tuned and deployment options evaluated.
 
 - id: esp32-android-auto
+  mark: 車
   category: [network]
   stack: [ESP32, Wi-Fi, BLE, Headunit Reloaded, Android Auto]
   zh:
@@ -146,6 +156,7 @@
     result: An old phone reused as a dedicated Android Auto display.
 
 - id: semanticvibe
+  mark: 音
   category: [ai]
   stack: [AI, Music, Video]
   zh:
@@ -156,6 +167,7 @@
     summary: An open-source collaboration combining music with text and video generation.
 
 - id: ai-comic
+  mark: 漫
   featured: true
   category: [ai]
   stack: [ComfyUI, Wan 2.2 GGUF, Python, MMAudio, FFmpeg, Google Colab L4]
@@ -173,6 +185,7 @@
     result: A complete motion comic pipeline, from local to cloud.
 
 - id: llm-vision
+  mark: 單
   category: [ai]
   stack: [Vision Language Model]
   zh:
@@ -187,6 +200,7 @@
     result: The project and an integrated presentation, which included TAICA-related material.
 
 - id: lightnovelreader
+  mark: 書
   category: [ai]
   repo: hongfu553/LightNovelReader
   stack: [Android, GitHub Actions CI]
@@ -202,6 +216,7 @@
     result: Each update builds an Android debug APK automatically.
 
 - id: wordcraft
+  mark: 裁
   category: [web]
   link: https://github.com/storytold/wordcraft
   stack: [Open Source, Pull Request]
@@ -213,6 +228,7 @@
     summary: Pull requests that helped implement improvements such as drag-first crop.
 
 - id: cs-org
+  mark: 社
   category: [academic]
   stack: [GitHub Organization]
   zh:
@@ -223,6 +239,7 @@
     summary: Organization owner on GitHub, getting an early student tech community to collaborate.
 
 - id: final-game
+  mark: 玩
   category: [academic]
   repo: hongfu553/Final-Game-Project
   stack: [Java]
@@ -234,6 +251,7 @@
     summary: HighLowGame (guess the number), RPSGame (rock paper scissors), RPGBattle and a GameCenter lobby.
 
 - id: winforms-chatbot
+  mark: 聊
   category: [academic]
   stack: [C#, .NET Framework, WinForms, SQLite]
   zh:
@@ -244,6 +262,7 @@
     summary: A desktop AI chatbot built with .NET Framework and SQLite.
 
 - id: ml-oop
+  mark: 學
   category: [academic]
   stack: [Python, Perceptron, OOP]
   zh:
@@ -256,6 +275,7 @@
 # ---- 以下兩項來自舊版網站內容 ----
 
 - id: taipei-dashboard
+  mark: 北
   featured: false
   category: [web]
   link: https://github.com/sitcon-hackathon2024-archive/team7_Taipei-City-Dashboard
@@ -274,6 +294,7 @@
     result: Learned to read an unfamiliar Go back end and database quickly and change course under time pressure, and met experienced people across the community.
 
 - id: minecraft-bot
+  mark: 礦
   category: [network]
   repo: hongfu553/Remote-start-Minecraft-server
   stack: [Python, Discord Bot, VPS]

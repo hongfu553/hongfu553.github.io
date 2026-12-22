@@ -10,7 +10,7 @@
 _config.yml          網站設定；聯絡信箱、GitHub、Instagram 帳號只在這裡改
 _data/               所有內容（中英共用一份資料）
   profile.yml        自我介紹、定位、目標
-  projects.yml       專案（痛點 / 技術架構 / 成果、分類、是否精選）
+  projects.yml       專案（痛點 / 技術架構 / 成果、分類、是否精選、mark 烙印字）
   certs.yml          證照徽章牆（credly 欄位填網址後顯示驗證按鈕）
   timeline.yml       競賽、社群、領導與進修經歷
   skills.yml         技術棧分類清單
@@ -19,10 +19,12 @@ _data/               所有內容（中英共用一份資料）
   blog_topics.yml    /blog 撰寫中的主題
   i18n.yml           介面文字
   categories.yml     專案分類名稱
+_includes/slab.html  首頁的豆腐板，依 projects.yml 自動產生（一塊一個專案）
+_includes/cube.html  單塊豆腐圖示
 _includes/pages/     每一頁的版型，依 page.lang 輸出中文或英文
 _layouts/            共用外框（導覽列、頁尾）與文章版型
 _posts/              技術筆記文章，檔名 YYYY-MM-DD-slug.md
-assets/css, js       樣式與互動（主題切換、專案篩選、GitHub 資料、搜尋）
+assets/css, js       樣式與互動（主題切換、豆腐板、專案篩選、GitHub 資料、搜尋）
 index.html ...       中文頁面（/、/projects/ ...）
 en/                  英文頁面（/en/、/en/projects/ ...）
 search.json          站內搜尋索引（建置時產生）
