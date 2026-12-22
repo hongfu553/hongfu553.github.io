@@ -12,7 +12,7 @@
   <h1>{{ h }}</h1><p>{{ sub }}</p>
   <label class="search">
     <svg class="icon"><use href="#i-search"/></svg>
-    <input id="search-input" type="search" placeholder="{{ t.search_placeholder }}" autocomplete="off" data-index="{{ '/search.json' | relative_url }}" aria-label="{{ t.search_placeholder }}">
+    <input id="search-input" type="search" placeholder="{{ t.search_placeholder }}" autocomplete="off" data-index="{{ '/search.json' | relative_url }}?v={{ site.time | date: '%s' }}" aria-label="{{ t.search_placeholder }}">
   </label>
 </div></header>
 <div class="wrap"><ul class="results" id="search-results" data-empty="{{ t.search_empty }}" aria-live="polite"></ul></div>
