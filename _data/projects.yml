@@ -166,24 +166,6 @@
     title: SemanticVibe
     summary: An open-source collaboration combining music with text and video generation.
 
-- id: ai-comic
-  mark: 漫
-  featured: true
-  category: [ai]
-  stack: [ComfyUI, Wan 2.2 GGUF, Python, MMAudio, FFmpeg, Google Colab L4]
-  zh:
-    title: AI 賽博龐克動態漫畫《Zero & Assassin》
-    summary: 規劃每週更新、60 秒 14 鏡的動態漫畫專案，以及整條製作管線的演進紀錄。
-    problem: 在 RTX 3060 Ti 8GB 的本地環境下，穩定產出每週更新的 60 秒動態漫畫。
-    architecture: 從本地 ComfyUI（Wan 2.2 GGUF、RTX 3060 Ti 8GB）導入 Python 自動化編排器、state.json、TTS 4n+1 幀數換算、MMAudio 與 FFmpeg，再轉向 Google Colab L4 雲端管線與 10 分鐘混搭運鏡。
-    result: 一條從本地到雲端的完整動態漫畫製作管線。
-  en:
-    title: Zero & Assassin, an AI cyberpunk motion comic
-    summary: A planned weekly motion comic, 60 seconds and 14 shots per episode, and a record of how its pipeline evolved.
-    problem: Producing a weekly 60-second motion comic on a local RTX 3060 Ti with 8 GB of VRAM.
-    architecture: Started on local ComfyUI (Wan 2.2 GGUF, RTX 3060 Ti 8 GB), added a Python orchestrator, state.json, TTS 4n+1 frame conversion, MMAudio and FFmpeg, then moved to a Google Colab L4 cloud pipeline with 10-minute mixed camera work.
-    result: A complete motion comic pipeline, from local to cloud.
-
 - id: llm-vision
   mark: 單
   category: [ai]
