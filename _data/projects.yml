@@ -155,17 +155,6 @@
     architecture: ESP32 boards for stand-alone Wi-Fi / BLE tools; Headunit Reloaded to run an old phone as a dedicated Android Auto display.
     result: An old phone reused as a dedicated Android Auto display.
 
-- id: semanticvibe
-  mark: 音
-  category: [ai]
-  stack: [AI, Music, Video]
-  zh:
-    title: SemanticVibe
-    summary: 結合音樂與文字 / 影片生成的開源協作專案。
-  en:
-    title: SemanticVibe
-    summary: An open-source collaboration combining music with text and video generation.
-
 - id: llm-vision
   mark: 單
   category: [ai]
