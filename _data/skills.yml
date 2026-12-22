@@ -24,7 +24,7 @@
 
 - zh: AI 與代理開發工具鏈
   en: AI and agent tooling
-  items: ["ComfyUI (SDXL 1.0, Naive Art XL, FLUX.1, ControlNet, Wan 2.2 GGUF)", Google Colab, Ollama, LM Studio, "Claude Pro / Claude Code (Canva MCP)", OpenCode, Oh My Pi, Hermes Agent, Anaconda Kilo Desktop]
+  items: [Google Colab, Ollama, LM Studio, "Claude Pro / Claude Code (Canva MCP)", OpenCode, Oh My Pi, Hermes Agent, Anaconda Kilo Desktop]
 
 - zh: 開發環境與協作
   en: Tools and collaboration

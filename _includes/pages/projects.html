@@ -1,61 +1,48 @@
 {%- include vars.html -%}
 {%- if L == "en" -%}
-  {%- assign h = "Projects and open source" -%}
-  {%- assign sub = "Each project reads as problem, architecture, then result. Filter by area." -%}
+  {%- assign h = "Projects and open source" -%}{%- assign sub = "Things I've built, ported and contributed to. Filter by area, or open one for the technical details." -%}
 {%- else -%}
-  {%- assign h = "專案與開源作品" -%}
-  {%- assign sub = "每個專案依「痛點 → 技術架構 → 成果 / 連結」呈現，可依領域篩選。" -%}
+  {%- assign h = "專案與開源作品" -%}{%- assign sub = "我做過、移植過、貢獻過的東西。可以依領域篩選，展開後有技術細節。" -%}
 {%- endif -%}
 {%- assign cats = "web,network,ai,reverse,academic" | split: "," -%}
 
-<header class="page-head">
-  {% include prompt.html %}
-  <h1>{{ h }}</h1>
-  <p>{{ sub }}</p>
-</header>
+<header class="page-head"><div class="wrap"><h1>{{ h }}</h1><p>{{ sub }}</p></div></header>
 
-<div class="toolbar" role="group" aria-label="Filter">
-  <button class="chip" type="button" data-filter="all" aria-pressed="true">{{ t.filter_all }}<span class="count">{{ site.data.projects.size }}</span></button>
-  {%- for c in cats -%}
-    {%- assign n = 0 -%}
-    {%- for p in site.data.projects -%}{%- if p.category contains c -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor %}
-  <button class="chip" type="button" data-filter="{{ c }}" aria-pressed="false">{{ site.data.categories[c] }}<span class="count">{{ n }}</span></button>
-  {%- endfor %}
+<div class="wrap">
+  <div class="chips toolbar" role="group" aria-label="{{ t.nav.projects }}">
+    <button class="chip" type="button" data-filter="all" aria-pressed="true">{{ t.filter_all }} <span class="count">{{ site.data.projects.size }}</span></button>
+    {%- for c in cats -%}
+      {%- assign n = 0 -%}
+      {%- for p in site.data.projects -%}{%- if p.category contains c -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor %}
+    <button class="chip" type="button" data-filter="{{ c }}" aria-pressed="false">{{ site.data.categories[c] }} <span class="count">{{ n }}</span></button>
+    {%- endfor %}
+  </div>
+
+  <ul class="projects">
+    {%- for p in site.data.projects -%}{%- assign pd = p[L] %}
+    <li id="{{ p.id }}" data-cats="{{ p.category | join: ' ' }}">
+      {% include cube.html mark=p.mark %}
+      <article>
+        <h2>{{ pd.title }}</h2>
+        <p class="summary">{{ pd.summary }}</p>
+        <p class="stack">{{ p.stack | join: t.list_sep }}</p>
+        {%- if pd.problem or pd.architecture or pd.result %}
+        <details>
+          <summary>{{ t.details }}</summary>
+          <dl>
+            {%- if pd.problem %}<div><dt>{{ t.problem }}</dt><dd>{{ pd.problem }}</dd></div>{% endif %}
+            {%- if pd.architecture %}<div><dt>{{ t.architecture }}</dt><dd>{{ pd.architecture }}</dd></div>{% endif %}
+            {%- if pd.result %}<div><dt>{{ t.result }}</dt><dd>{{ pd.result }}</dd></div>{% endif %}
+          </dl>
+        </details>
+        {%- endif %}
+      </article>
+      <div class="project-side">
+        {%- if p.link_hold %}<span class="muted">{{ t.link_pending }}</span>
+        {%- elsif p.repo %}<a class="link" href="https://github.com/{{ p.repo }}" target="_blank" rel="noopener">{{ t.source }}<span class="sr-only"> {{ pd.title }}</span></a><span class="gh-meta" data-repo="{{ p.repo }}"></span>
+        {%- elsif p.link %}<a class="link" href="{{ p.link }}" target="_blank" rel="noopener">{{ t.source }}<span class="sr-only"> {{ pd.title }}</span></a>{% endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
 </div>
-
-<ul class="plist">
-  {%- for p in site.data.projects -%}
-  {%- assign pd = p[L] %}
-  <li id="{{ p.id }}" data-cats="{{ p.category | join: ' ' }}">
-    <article class="proj">
-      <div class="proj-head">
-        <div>
-          <div class="tile-kicker">{% for c in p.category %}<span>{{ site.data.categories[c] }}</span>{% endfor %}</div>
-          <h2>{{ pd.title }}</h2>
-          <p class="summary">{{ pd.summary }}</p>
-        </div>
-        <div class="proj-links">
-          {%- if p.link_hold %}
-          <span class="tag">{{ t.link_pending }}</span>
-          {%- elsif p.repo %}
-          <a class="btn" href="https://github.com/{{ p.repo }}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>{{ t.source }}</a>
-          {%- elsif p.link %}
-          <a class="btn" href="{{ p.link }}" target="_blank" rel="noopener">{{ t.source }}<svg class="icon"><use href="#i-arrow"/></svg></a>
-          {%- endif %}
-        </div>
-      </div>
-      {%- if pd.problem or pd.architecture or pd.result %}
-      <div class="steps">
-        {%- if pd.problem %}<div><h3>{{ t.problem }}</h3><p>{{ pd.problem }}</p></div>{% endif %}
-        {%- if pd.architecture %}<div><h3>{{ t.architecture }}</h3><p>{{ pd.architecture }}</p></div>{% endif %}
-        {%- if pd.result %}<div><h3>{{ t.result }}</h3><p>{{ pd.result }}</p></div>{% endif %}
-      </div>
-      {%- endif %}
-      <div class="meta-row">
-        {%- for s in p.stack %}<span class="tag">{{ s }}</span>{% endfor %}
-        {%- if p.repo and p.link_hold != true %}<span class="gh-meta" data-repo="{{ p.repo }}"></span>{% endif %}
-      </div>
-    </article>
-  </li>
-  {%- endfor %}
-</ul>

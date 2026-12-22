@@ -15,15 +15,20 @@ zh:
   skip: 跳到主要內容
   footer_note: 以 Jekyll 建置於 GitHub Pages
   rss: RSS
-  view_all: 查看全部
+  menu: 選單
+  details: 技術細節
+  list_sep: 、
+  slab_hint: 一塊豆腐是一個專案，指到或點一下就能看內容。
+  slab_label: 專案豆腐板
+  open_project: 看這個專案
   source: 原始碼
   link_pending: 連結待確認
   in_progress: 進行中
   planned: 撰寫中
   problem: 痛點
   architecture: 技術架構
-  result: 成果 / 連結
-  filter_all: All
+  result: 成果
+  filter_all: 全部
   search_placeholder: 搜尋專案與筆記
   search_empty: 沒有符合的結果
   updated: 最後更新
@@ -53,14 +58,19 @@ en:
   skip: Skip to content
   footer_note: Built with Jekyll on GitHub Pages
   rss: RSS
-  view_all: View all
+  menu: Menu
+  details: How it works
+  list_sep: ', '
+  slab_hint: Each block of tofu is a project. Point at one or tap it to see what it is.
+  slab_label: Projects as a slab of tofu
+  open_project: Open this project
   source: Source
   link_pending: Link pending
   in_progress: In progress
   planned: Drafting
   problem: Problem
   architecture: Architecture
-  result: Result / links
+  result: Result
   filter_all: All
   search_placeholder: Search projects and notes
   search_empty: No matches

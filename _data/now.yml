@@ -4,8 +4,6 @@ updated: "2026-12"
 zh:
   intro: 這一頁記錄我最近在做什麼、在學什麼。
   working_on:
-    - title: AI 賽博龐克動態漫畫《Zero & Assassin》
-      body: 規劃每週更新、60 秒 14 鏡，製作管線已從本地 ComfyUI 轉向 Google Colab L4。
     - title: Reverse-from-windows
       body: 以 Rust 開發 Linux 原生 LINE 桌面客戶端的移植專案。
     - title: tofulab.org
@@ -22,8 +20,6 @@ zh:
 en:
   intro: What I'm working on and learning right now.
   working_on:
-    - title: Zero & Assassin, an AI cyberpunk motion comic
-      body: Planned weekly, 60 seconds and 14 shots per episode; the pipeline has moved from local ComfyUI to Google Colab L4.
     - title: Reverse-from-windows
       body: Porting the LINE desktop client to native Linux in Rust.
     - title: tofulab.org

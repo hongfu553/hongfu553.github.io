@@ -1,0 +1,38 @@
+{%- comment -%}
+  豆腐板：每個專案一塊，由 _data/projects.yml 產生，五塊一排，專案增加時會自動多一排。
+  尺寸：半寬 50、半高 29、厚 48；切開後每塊間距再加 7 / 4。
+{%- endcomment -%}
+{%- assign n = site.data.projects.size -%}
+{%- assign rows = n | plus: 4 | divided_by: 5 -%}
+{%- assign last_row = rows | minus: 1 -%}
+{%- assign left = rows | times: -57 | minus: 16 -%}
+{%- assign vw = rows | plus: 5 | times: 57 | plus: 32 -%}
+{%- assign vh = rows | plus: 5 | times: 33 | plus: 140 -%}
+{%- assign bx = rows | times: -57 -%}{%- assign by = rows | times: 33 | minus: 33 -%}
+{%- assign fy = rows | plus: 5 | times: 33 | minus: 33 -%}{%- assign fx = 5 | minus: rows | times: 57 -%}
+<div class="slab" data-hint="{{ t.slab_hint }}">
+  <svg class="slab-svg" viewBox="{{ left }} -86 {{ vw }} {{ vh }}" role="group" aria-label="{{ t.slab_label }}">
+    <path class="tray" transform="translate(0 50)" d="M0-33 285 132 {{ fx }} {{ fy }} {{ bx }} {{ by }}Z"/>
+    {%- for p in site.data.projects -%}
+      {%- assign i = forloop.index0 -%}
+      {%- assign c = i | modulo: 5 -%}{%- assign r = i | divided_by: 5 -%}
+      {%- assign d = c | minus: r -%}{%- assign s = c | plus: r -%}
+      {%- assign x = d | times: 57 -%}{%- assign y = s | times: 33 -%}
+      {%- assign cx = d | times: -7 -%}{%- assign cy = s | times: -4 | plus: 14 %}
+    <a class="block" href="{{ base }}/projects/#{{ p.id }}" transform="translate({{ x }} {{ y }})" aria-label="{{ p[L].title | escape }}" data-title="{{ p[L].title | escape }}" data-summary="{{ p[L].summary | escape }}" data-cat="{{ p.category | join: ' ' }}">
+      <path class="hit" d="M0-29 50 0V48L0 77-50 48V0Z"/>
+      <g class="cut" style="--x:{{ cx }}px;--y:{{ cy }}px"><g class="lift">
+        <path class="f-left" d="M-50 0 0 29V77L-50 48Z"/><path class="f-right" d="M50 0 0 29V77L50 48Z"/><path class="f-top" d="M0-29 50 0 0 29-50 0Z"/>
+        <text class="mark" transform="matrix(.866 .5 -.866 .5 0 0)" dy=".36em" aria-hidden="true">{{ p.mark }}</text>
+      </g></g>
+    </a>
+    {%- endfor %}
+  </svg>
+  <div class="chips slab-chips" role="group" aria-label="{{ t.nav.projects }}">
+    {%- assign cats = "web,network,ai,reverse,academic" | split: "," -%}
+    {%- for k in cats %}
+    <button class="chip" type="button" data-lift="{{ k }}" aria-pressed="false">{{ site.data.categories[k] }}</button>
+    {%- endfor %}
+  </div>
+  <div class="slab-caption" id="slab-caption"><strong hidden></strong><p>{{ t.slab_hint }}</p></div>
+</div>
